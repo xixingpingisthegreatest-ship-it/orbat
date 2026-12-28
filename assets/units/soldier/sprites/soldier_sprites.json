@@ -1,0 +1,58 @@
+{
+  "camera": {
+    "azimuth_deg": 45.0,
+    "elevation_deg": 30.0,
+    "ortho_size": 2.6,
+    "target": [
+      0.0,
+      0.920000016689301,
+      0.0
+    ]
+  },
+  "cell": 128,
+  "clips": {
+    "death": {
+      "fps": 6.0,
+      "frames": 8,
+      "loop": false,
+      "sheet": "res://assets/units/soldier/sprites/death.png"
+    },
+    "fire": {
+      "fps": 8.0,
+      "frames": 8,
+      "loop": false,
+      "sheet": "res://assets/units/soldier/sprites/fire.png"
+    },
+    "hit": {
+      "fps": 8.0,
+      "frames": 6,
+      "loop": false,
+      "sheet": "res://assets/units/soldier/sprites/hit.png"
+    },
+    "idle": {
+      "fps": 8.0,
+      "frames": 6,
+      "loop": true,
+      "sheet": "res://assets/units/soldier/sprites/idle.png"
+    },
+    "reload": {
+      "fps": 8.0,
+      "frames": 8,
+      "loop": false,
+      "sheet": "res://assets/units/soldier/sprites/reload.png"
+    },
+    "walk": {
+      "fps": 8.0,
+      "frames": 8,
+      "loop": true,
+      "sheet": "res://assets/units/soldier/sprites/walk.png"
+    }
+  },
+  "facing_order": "facing i = model rotated i*45° about +Y; 0 faces the camera (screen-down / south)",
+  "facings": 8,
+  "pivot": {
+    "x": 0.5,
+    "y": 0.80643976382117
+  },
+  "source": "res://assets/units/soldier/soldier.glb"
+}

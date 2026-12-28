@@ -4,10 +4,53 @@
 
 A modern-military isometric real-time strategy game in **Godot 4 (GDScript)**: command platoons, capture territory to fund call-ins from home staging, and break a rival P5 power with cover, suppression, morale, and combined arms.
 
-**Status:** Scoping (brief draft v5) — grey-box prototype next.
+**Status:** Grey-box slice in progress — soldier sprite pipeline + base squad AI are playable.
 
 - **Scoping brief (web):** https://xixingpingisthegreatest-ship-it.github.io/orbat/
 - **Scoping brief (markdown):** [docs/scoping-brief.md](docs/scoping-brief.md)
+- **Sprite pipeline + squad AI notes:** [docs/dev/sprite-pipeline.md](docs/dev/sprite-pipeline.md)
+
+![ORBAT grey-box slice](docs/dev/demo_screenshot.png)
+
+## Run the grey-box slice
+
+Requires **Godot 4.8+** (here: `/Users/182946/Applications/Godot.app/Contents/MacOS/Godot`).
+
+```bash
+godot --path .          # opens scenes/demo.tscn
+```
+
+- **LMB** select / drag box-select (Shift adds) · **RMB** formation move
+- **A** + **LMB** attack-move · **S** stop/hold · **C** call in a rifle squad (50 req)
+- **Arrow keys** pan · **wheel** zoom · **Space** focus selection · **Esc** cancel/clear
+
+Squads run the **base squad AI** (`scripts/sim/squad.gd`): formation pathing,
+auto-engage, cover seeking, suppression/pin, morale/rout to the nearest held
+zone (rally only when safe; cut-off units disperse) and the capture channel.
+The OPFOR is run by a simple commander (calls in squads, assigns attack-moves).
+
+## Sprite pipeline
+
+1. **Blender prep** — `tools/blender/prep_soldier.py` merges `russian_soldier.glb`
+   with Mixamo FBX clips from `RTS_Game/Animations(Unfinished)` and a procedural
+   walk cycle into `assets/units/soldier/soldier.glb` (`idle`, `walk`, `fire`,
+   `hit`, `death`, `reload`).
+2. **Godot baker** — `tools/sprite_bake/bake_soldier.gd` renders that GLB from a
+   fixed isometric camera (orthographic, 30° elevation, 45° azimuth) at 8 facings
+   into `assets/units/soldier/sprites/<clip>.png` + `soldier_sprites.json`
+   (rows = facings, columns = frames).
+
+```bash
+/Users/182946/Applications/Blender.app/Contents/MacOS/Blender --background --python tools/blender/prep_soldier.py
+godot --path . --resolution 320x240 --script res://tools/sprite_bake/bake_soldier.gd
+```
+
+## Tests
+
+```bash
+godot --headless --path . --script res://tests/sim_tests.gd    # simulation (50 checks)
+godot --headless --path . --script res://tests/demo_smoke.gd   # demo glue (15 checks)
+```
 
 ## At a glance
 
@@ -39,9 +82,18 @@ The 3D model library lives outside this repo at `/Users/182946/Downloads/RTS_Gam
 ## Repo layout
 
 ```
+project.godot            Godot 4 project (main scene: scenes/demo.tscn)
+scenes/demo.tscn         Playable grey-box slice
+scripts/demo.gd          Input, camera, selection, formation orders, view sync
+scripts/sim/             Headless-safe simulation: GridMapSim, Zone, Squad (AI), SimWorld
+scripts/view/            MapView, MapOverlay, SquadView, SoldierSprites, Hud
+tools/blender/prep_soldier.py       Model + Mixamo FBX clips + walk → soldier.glb
+tools/sprite_bake/bake_soldier.gd   GLB → 8-facing sprite sheets + manifest
+assets/units/soldier/    soldier.glb, sprites/ (6 clips), soldier_sprites.json
+tests/                   sim_tests.gd (headless), demo_smoke.gd (headless),
+                         demo_screenshot.gd (windowed screenshot)
 docs/
-  index.html           GitHub Pages site (the scoping brief)
-  scoping-brief.md     Source-of-truth scoping brief
+  index.html             GitHub Pages site (the scoping brief)
+  scoping-brief.md       Source-of-truth scoping brief
+  dev/sprite-pipeline.md Pipeline + squad AI notes
 ```
-
-The Godot project will live at the repository root once stage 0 begins.

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="18" fill="#0b1014"/>
+  <polygon points="64,18 110,46 64,74 18,46" fill="none" stroke="#e6a83c" stroke-width="6"/>
+  <polygon points="64,74 110,46 110,56 64,84 18,56 18,46" fill="#e6a83c" opacity=".45"/>
+  <rect x="54" y="46" width="20" height="20" fill="#5fa2dc" transform="rotate(-30 64 56)"/>
+  <text x="64" y="116" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#dce4e9" letter-spacing="2">ORBAT</text>
+</svg>
