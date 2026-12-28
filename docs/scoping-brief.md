@@ -1,12 +1,13 @@
-# Dead Ground — Scoping Brief
+# ORBAT — Scoping Brief
 
-**Status:** Draft v4 (round-4 scoping answers folded in)
-**Internal codename:** Dead Ground *(not releasable — an existing Steam game uses this name; see §10)*
+**Status:** Draft v5 (title and model licensing settled)
+**Title:** **ORBAT** — "order of battle", the roster of forces you call in. *(Former codename: Dead Ground, retired — an existing Steam game uses it. Run a formal trademark/domain check on ORBAT before the store page.)*
 **Engine:** Godot 4.x, GDScript
 **Mode for v1:** Single-player skirmish vs. AI
 **Closest reference:** WARNO / Steel Division (Eugen Systems)
 **Team model:** You write the code; the assistant handles architecture, plans, tests, and reviews. Slow burn, no deadline.
 **End goal:** Paid itch.io demo, then Steam launch (hopefully).
+**Asset library:** `/Users/182946/Downloads/RTS_Game` — owner confirms all models are licensed (see §11).
 
 ---
 
@@ -41,7 +42,8 @@ A WARNO / Steel Division-flavoured modern-military RTS on an isometric 2D battle
 | **Info** | Fog of war. Scouting and vision matter; recon drones are mobile vision. |
 | **Multiplayer** | Out of scope for now. |
 | **Platforms** | This Mac + Windows/Linux desktop. Mouse and keyboard. |
-| **Commercial** | **End goal: paid itch.io demo, then Steam launch (hopefully).** Title clearance and commercial licenses for all 3D models are mandatory before launch. |
+| **Title** | **ORBAT** — order of battle. Replaces the retired "Dead Ground" codename (existing Steam game). |
+| **Commercial** | **End goal: paid itch.io demo, then Steam launch (hopefully).** Model licences confirmed by the owner; CC-BY models need a credits file, and WARNO-named / Mixamo items need a second look (§11). |
 
 ### Resolved in round 4
 
@@ -51,6 +53,11 @@ A WARNO / Steel Division-flavoured modern-military RTS on an isometric 2D battle
 - Art: sprites are **baked from your 3D model library**.
 - Capture channel: **any unit channels; progress decays; capturing units can still shoot** — confirmed.
 - End goal: **paid itch.io demo → Steam**.
+
+### Resolved in round 5
+
+- **Title: ORBAT** (order of battle). "Dead Ground" retired.
+- **Models: licensed.** Library inspected at `/Users/182946/Downloads/RTS_Game` — 220 GLB + 50 FBX + 21 ZIP packs; 128-model Sketchfab subset in `phase3/` is CC-BY-4.0 with a manifest; owner confirms everything is licensed. Attribution and a couple of source checks noted in §11.
 
 ## 3. Core match loop
 
@@ -116,7 +123,7 @@ A WARNO / Steel Division-flavoured modern-military RTS on an isometric 2D battle
    - Selection info + health, morale, suppression, and squad strength state bars.
    - Win/lose overlay with restart.
 10. **Win/lose** — ticket bleed from zone majority; restart without relaunching.
-11. **Rough art pass** — early sprites baked from the 3D model library replace bare tokens: units, terrain, zones. Rough, not final. Includes a repeatable bake pipeline (3D models → spritesheets) so more units can follow.
+11. **Rough art pass** — early sprites baked from the **RTS_Game 3D model library** (220 GLB + 128 CC-BY Sketchfab models) replace bare tokens: units, terrain, zones. Rough, not final. Includes a repeatable bake pipeline (3D models → spritesheets) so more units can follow.
 12. **In-engine map editor (after the fun gate)** — see item 1.
 
 ### Explicitly out of scope for grey-box
@@ -125,7 +132,7 @@ Base building, tech trees / phases / battlegroups, campaign / story, multiplayer
 ## 5. Technical architecture notes (Godot 4, GDScript)
 
 - **Rendering:** Fixed isometric camera (orthographic 2D, no rotation). Terrain as `TileMapLayer`s (or a custom-drawn layer) per height tier; units as lightweight `Node2D`s or one custom `CanvasItem` drawing baked sprites/tokens in batched passes — no physics bodies per unit. Y-sort units and tile layers; keep collision/selection in data.
-- **Sprite pipeline (3D→2D):** render 3D models from the fixed iso angle into 8-direction (TBC) sprite sheets/atlases with animation clips mapped to the unit state machine (idle, move, attack, death; plus deploy/fire for artillery, hover for drones). Rough passes use the same pipeline at lower fidelity. The existing `3d-to-2d` baker in this account is the starting point. **Every model's licence must allow commercial use.**
+- **Sprite pipeline (3D→2D):** render 3D models from the **RTS_Game library** from the fixed iso angle into 8-direction (TBC) sprite sheets/atlases with animation clips mapped to the unit state machine (idle, move, attack, death; plus deploy/fire for artillery, hover for drones). Rough passes use the same pipeline at lower fidelity. The existing `3d-to-2d` baker in this account is the starting point. **Owner confirms the library is licensed**; the CC-BY Sketchfab subset needs a credits file generated from `phase3/manifest.csv`, and the 17 WARNO-named models + Mixamo animations deserve a second look (§11).
 - **Authoritative data grid:** plain arrays for blocked, terrain cost, cover level, height level, zone id, capture-channel state, and visibility. Visual tilemaps mirror this grid; gameplay never queries tilemap internals.
 - **Map format:** one serializable map format (terrain layers, height tiers, ramps, zones, staging points, props) that the runtime loader reads and the **in-engine map editor** writes. Design it for the editor from day 1 (stage 0); the editor itself arrives right after the fun gate.
 - **Simulation tick:** decouple from render. Run unit AI / orders / combat / economy at a fixed rate (e.g. 20 Hz); interpolate positions for render. Makes tests headless and keeps behaviour stable under load.
@@ -160,9 +167,9 @@ Base building, tech trees / phases / battlegroups, campaign / story, multiplayer
 ## 7. Key risks & mitigations
 
 - **The grey-box is now a lot bigger** (full 12–16-type roster + indirect fire + drones + map editor + all systems + rough art + AI). → Fun gate on the core three types per side before anything else; editor timeboxed to paint/place/save/load; roster units added one at a time after the gate; AI starts scripted.
-- **Five-country long-term roster explosion** (5 × 6–8 = 30–40 types, plus extras). → Shared role templates per country with data-driven stats and real-kit names; the 3D model library + bake pipeline is the content unlock; extra countries only after P5.
-- **Title conflict: "Dead Ground" is already a Steam game.** → Keep it as an internal codename only; clear a new commercial title (trademark + Steam/itch search) before any public page. Quick spot-checks: *Salient* is taken on Steam; *Firebreak* sits next to Remedy's *FBC: Firebreak*; *Key Terrain* and *ORBAT* look less crowded (not legal clearance).
-- **3D model licensing for a paid release.** → Confirm commercial-use rights for every model before it enters the bake pipeline; record source/licence per model.
+- **Five-country long-term roster explosion** (5 × 6–8 = 30–40 types, plus extras). → Shared role templates per country with data-driven stats and real-kit names; the 3D model library + bake pipeline is the content unlock; extra countries only after P5. **Coverage gap:** the library is strong for US/UK/European and Russian kit (phase3 splits roles into "AC" and "CC" sets) but has **no obvious Chinese models** — China will need new kit or a later slot.
+- **Title & attribution compliance for ORBAT.** → ORBAT looked open in a spot-check (no Steam game of that name; an unrelated military-model shop uses orbat.eu), but do a formal trademark + domain search before any store page. The 128-model Sketchfab subset is **CC-BY-4.0**: generate a credits file from `phase3/manifest.csv` (author + link required).
+- **Model sources beyond the CC-BY set.** → Owner confirms the library is licensed, but it also contains 17 WARNO-named models and 344 Mixamo animation files (plus ZIP packs of mixed origin). Re-verify those sources' commercial terms, keep receipts/manifests on file, and swap anything unclear before the paid release.
 - **3D→2D sprite pipeline.** → Decide facing count and animation set early; consistent iso camera angle and lighting rig across all models; rough bakes early; watch atlas memory and draw batches with a 12–16-type roster.
 - **Long marches from home staging on a large map.** → Home-only delivery + ~128×128+ tiles means reinforcements can walk a long way; mitigate with road networks, generous vehicle speeds, staging zones placed toward the action, and tuning; revisit if the fun gate says it drags.
 - **No population cap.** → Army size floats with the economy and can blow past the 150/side perf budget or turn into a swarm; tune income equilibrium, stress test up to 150–200/side.
@@ -189,10 +196,10 @@ Base building, tech trees / phases / battlegroups, campaign / story, multiplayer
 10. **No population cap** — income alone limits army size; 150/side is the stress-test target, not a rule.
 11. **Everything is available from the start** — no tech trees, phases, battlegroups, or unlocks.
 12. **Real-time only; firefights are lethal and quick** (WARNO-like).
-13. **Art = 2D sprites baked from the 3D model library** (hundreds of models) via a 3D→2D pipeline; rough baked sprites early in the grey-box. **Commercial-use licences must be confirmed.**
+13. **Art = 2D sprites baked from the 3D model library at `/Users/182946/Downloads/RTS_Game`** (220 GLB + 128 CC-BY Sketchfab models) via a 3D→2D pipeline; rough baked sprites early in the grey-box. **Owner confirms the library is licensed**; the CC-BY subset needs a credits file, and WARNO-named / Mixamo items need a second look (§11).
 14. **Platforms: this Mac + Windows/Linux desktop**, mouse and keyboard.
 15. **You write the code; the assistant handles architecture, plans, tests, and reviews.** Slow burn, no deadline.
-16. **End goal: paid itch.io demo, then Steam launch.** "Dead Ground" cannot be the commercial title (existing Steam game) — keep it as an internal codename and clear a new name before any store page.
+16. **End goal: paid itch.io demo, then Steam launch.** Title is **ORBAT** (order of battle); the former "Dead Ground" codename is retired. Formal trademark/domain check before the store page.
 17. **After the grey-box:** more maps via the editor, the other P5 countries, extra countries later, final art + audio, tutorial, store launch.
 
 ## 9. Open questions (follow-ups)
@@ -200,23 +207,32 @@ Base building, tech trees / phases / battlegroups, campaign / story, multiplayer
 1. **Which two P5 countries are in the grey-box first?** US vs Russia (proposed), or another pair? Are the other three P5 purely post-grey-box?
 2. **Doctrine map for the P5:** which country embodies which doctrine (e.g. US/UK/France = Western combined arms, Russia = artillery/infantry heavy, China = mass/rocket forces), or five distinct doctrines?
 3. **Full roster per faction:** confirm 8 types per side (line squad, ATGM team, recon/sniper team, light vehicle, IFV, MBT, mortar/artillery, recon drone) or trim to 6–7; and what each faction's exact line-up is.
-4. **3D models:** do all models you want to use allow commercial use? How many facings and which animations should the bake target (e.g. 8 facings; idle/move/attack/death)?
-5. **Title:** OK to keep "Dead Ground" as the internal codename and clear a new commercial name before the itch demo (Key Terrain / ORBAT / new candidates)?
-6. **Map editor scope (right after the fun gate):** minimal (paint terrain/tiers/ramps, zones, staging, save/load) or full-featured (props, cover painting, preview, multi-map management)?
-7. **Indirect fire and drones:** propose artillery can fire without LOS at reduced accuracy and accurately with a spotter; drones are untargetable vision-only. OK?
+4. **Sprite bake target:** how many facings and which clips (proposed: 8 facings; idle, move, fire/attack, death)?
+5. **Map editor scope (right after the fun gate):** minimal (paint terrain/tiers/ramps, zones, staging, save/load) or full-featured (props, cover painting, preview, multi-map management)?
+6. **Indirect fire and drones:** artillery fires without LOS at reduced accuracy and accurately with a spotter; drones are untargetable vision-only. OK?
+7. **China kit gap:** the library has no obvious Chinese models. Source Chinese kit later (China stays post-grey-box), swap China for a covered country, or hold China until models exist?
 
-## 10. Working title — conflict found
+## 10. Title: ORBAT
 
-**"Dead Ground" stays an internal codename only.** An existing Steam game uses the name (Steam app 778410, DIG Games, 2018 — a tower-defense roguelike), and itch.io also hosts projects called Dead Ground (including a WW2 battle sim). With a paid itch demo and Steam launch planned, the name can't be used commercially.
+**ORBAT** — short for *order of battle*, the roster of forces you call in — is the title. It replaces the retired codename *Dead Ground*, which could not be used commercially because an existing Steam game (app 778410, DIG Games, 2018) and several itch projects already use it.
 
-**Before any public page:** do a proper trademark search (UKIPO / USPTO / EUIPO) and Steam/itch search, then pick a cleared title. Quick spot-checks only (not legal clearance):
+A spot-check found **no Steam game called ORBAT** (an unrelated military-model e-shop uses `orbat.eu`). Before any store page: run a formal trademark search (UKIPO / USPTO / EUIPO) and check the key domains / store handles. Spare names if ORBAT ever fails a check: **Key Terrain** (looked open), while **Salient** (taken on Steam, app 5671660) and **Firebreak** (crowded by Remedy's *FBC: Firebreak*) are not good fallbacks.
 
-| Candidate | Spot-check result |
+## 11. Asset library notes — `/Users/182946/Downloads/RTS_Game`
+
+Inspected at the start of scoping. About **3.3 GB, ~645 files**. Owner confirms the models are licensed.
+
+| What | Count / detail |
 |---|---|
-| **Key Terrain** | No Steam game found. Still reads as the capture-point thesis. |
-| **ORBAT** | No Steam game found; an unrelated military-model e-shop uses the domain. |
-| **Salient** | Already taken on Steam (app 5671660). |
-| **Firebreak** | Close to Remedy's *FBC: Firebreak* — crowded. |
-| Ground Taken / Contested / Line of Control / Overmatch / Firebreak | Not yet checked in detail — common words and existing uses likely. |
+| GLB models | **220** (top-level 113 files + `phase3/` 128 + a few packs) |
+| FBX models | 50 |
+| ZIP packs | 21 (HIMARS, Patriot, JLTV, HEMTT, fuel tanker, terrain, …) |
+| Animation files | **344** Mixamo-named `.lua` tween files in `Anim/` (plus an unfinished set) |
+| `phase3/` | **128 Sketchfab models, all CC-BY-4.0**, in `kits/` (36), `vehicles/` (40), `mapkits/` (52). `manifest.csv` records author, licence, URL, UID, sha256; `validate_phase3.py` → 128/128 valid GLB. |
+| Kit coverage | Strong for **US / UK / Europe** (M1A2 Abrams, M3A3 Bradley, M1126 Stryker, M-ATV, CAESAR, PzH 2000, Challenger 3, Leopard 2A7/2A8 …) and **Russia** (T-90M, BMP-2, BTR-82, BRDM-2, Kornet, Ka-52, Mi-8 …), plus recon quadcopters, drones (Anafi, Lancet, Warmate), air-defence (Patriot, Centurion C-RAM, Stormer HVM), helis/air (Apache, F-35B, Ka-52), infantry characters, weapons, buildings, roads, trees, sandbags. |
+| Gaps | **No obvious Chinese kit** (P5 member). Several aircraft/helicopters/air-defence models are outside the current no-air scope. |
 
-**Recommendation:** keep `Dead Ground` as the codename in the repo and page for now; shortlist **Key Terrain** and **ORBAT** (plus any new ideas) and run a real clearance check before the store page or first public demo.
+**Licensing bookkeeping**
+- `phase3/` is **CC-BY-4.0** → when used, credit the author and link the Sketchfab page. `manifest.csv` already has everything needed to generate a `CREDITS` file.
+- Top-level includes **17 WARNO-named models** (e.g. `m1a2…`, `t-90s_mbt__russian_army_warno_mod.glb`, `m142_himars__us_army_warno_mod.glb`) and **Mixamo-named animations**. Owner confirms everything is licensed; still worth re-checking those specific sources for commercial terms before the paid release, and keeping the manifest/receipts on record.
+- Consider a `docs/assets/` manifest copied into the repo (not the models) so the credits file can be generated later.

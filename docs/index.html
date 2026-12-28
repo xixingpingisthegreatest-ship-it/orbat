@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dead Ground — Scoping Brief</title>
-<meta name="description" content="Scoping brief for Dead Ground: a modern-military isometric RTS in Godot 4 — platoon command, territory income, call-in reinforcements, cover, suppression, morale.">
+<title>ORBAT — Scoping Brief</title>
+<meta name="description" content="Scoping brief for ORBAT: a modern-military isometric RTS in Godot 4 — platoon command, territory income, call-in reinforcements, cover, suppression, morale, full P5 rosters.">
 <meta name="color-scheme" content="dark">
 <style>
   :root {
@@ -334,6 +334,7 @@
     letter-spacing: .12em; text-transform: uppercase; color: #1a1204; background: var(--amber);
     padding: 3px 7px; border-radius: 4px; font-weight: 700;
   }
+  .nm .pick.retired { background: rgba(146,163,175,.18); color: var(--muted); }
   .nm-note { margin: 4px 0 0; color: var(--dim); font-size: .85rem; }
 
   /* ---------- Open questions ---------- */
@@ -392,7 +393,7 @@
 
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a class="brand" href="#top">DEAD<span>·</span>GROUND</a>
+    <a class="brand" href="#top"><span>O</span>RBAT</a>
     <nav class="nav" aria-label="Sections">
       <a href="#pillars">Pillars</a>
       <a href="#loop">Core loop</a>
@@ -412,7 +413,7 @@
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Dead Ground (codename) · Scoping brief · Draft v4</p>
+        <p class="eyebrow">ORBAT · Scoping brief · Draft v5</p>
         <h1>Command the ground.<br><span class="accent">Fund the fight.</span></h1>
         <p class="lede">A <strong>modern-military isometric RTS</strong> in the <strong>WARNO / Steel Division</strong> mould, played at platoon scale. Hold ground to fund call-ins from home staging, and beat a rival P5 power with <strong>cover, suppression, morale, combined arms, and a full modern roster</strong> — before they break yours.</p>
         <div class="chips">
@@ -472,11 +473,11 @@
         <div class="card"><span class="tag">Roster</span><h3>Full 6–8 roster in the grey-box</h3><p>Core three per side first (line squad, IFV, MBT), then ATGM and recon/sniper teams, light vehicles, mortars/artillery, recon drones. No helicopters or air. Long-term: 5 P5 countries × 6–8 = 30–40 types.</p></div>
         <div class="card"><span class="tag">Scale</span><h3>~100–150 units per side</h3><p>About 300 entities on a busy map. A squad is one simulated entity with a member count and cosmetic member sprites.</p></div>
         <div class="card"><span class="tag">Battlespace</span><h3>2D iso, large map, height tiers</h3><p>~128×128+ tiles with plateaus, cliffs, and ramps. Higher tiers see farther and shoot farther and more accurately; cliffs block line of sight except along ramps.</p></div>
-        <div class="card"><span class="tag">Look</span><h3>Sprites baked from your 3D models</h3><p>2D iso sprites rendered from a library of hundreds of 3D models via a 3D→2D bake pipeline. Rough baked sprites land early in the grey-box; final art later.</p></div>
+        <div class="card"><span class="tag">Look</span><h3>Sprites baked from your 3D models</h3><p>2D iso sprites rendered from the <b>RTS_Game</b> model library (220 GLB + 128 CC-BY Sketchfab models) via a 3D→2D bake pipeline. Rough baked sprites land early in the grey-box; final art later.</p></div>
         <div class="card"><span class="tag">Information</span><h3>Fog of war + recon drones</h3><p>Only what your units see; recon drones are large mobile vision sources. Scouting and vision are how you contest ground without dying for it.</p></div>
         <div class="card"><span class="tag">Map editor</span><h3>In-engine editor after the fun gate</h3><p>Right after the fun gate, build the in-engine map editor — inside the grey-box. Paint terrain, tiers, ramps, zones, staging; save and load the game's map format.</p></div>
         <div class="card"><span class="tag">Mode</span><h3>Single-player only, for now</h3><p>Skirmish vs. a rule-abiding AI opponent on this Mac, Windows, and Linux, mouse and keyboard. Target match length: 15–25 minutes.</p></div>
-        <div class="card"><span class="tag">End goal</span><h3>Paid itch demo → Steam</h3><p>Commercial launch planned. <b>Dead Ground is only the internal codename</b> — it's already a Steam game; clear a new title and confirm 3D-model licences before any store page.</p></div>
+        <div class="card"><span class="tag">Title &amp; end goal</span><h3>ORBAT — paid itch demo, then Steam</h3><p><b>ORBAT</b> = order of battle, the roster of forces you call in. Launch plan: paid itch demo first, then Steam. Model library confirmed licensed; the CC-BY subset needs a credits file.</p></div>
         <div class="card"><span class="tag">After the grey-box</span><h3>More maps, the other P5, extras</h3><p>Finish the other three P5 countries, add extra countries later, make maps in the editor, polish final art and audio. Slow burn; you write the code, the assistant assists.</p></div>
       </div>
     </div>
@@ -530,7 +531,7 @@
           <div class="card scope-item"><span class="sn">09 · HUD</span><h3>Minimum viable interface</h3><p>Income, requisition, and tickets up top (no population — there is no cap); a zone-control strip; call-in panel; minimap with click-to-jump; selection state bars.</p>
             <ul><li>Health, morale, suppression, and squad strength on the selected unit</li><li>Alerts for zone losses and contacts</li></ul></div>
           <div class="card scope-item"><span class="sn">10 · WIN / LOSE</span><h3>Ticket bleed and restart</h3><p>Holding more zones than the enemy drains their ticket pool. Win or lose overlay with an instant rematch, no relaunch.</p></div>
-          <div class="card scope-item"><span class="sn">11 · ROUGH ART</span><h3>Rough sprites baked from 3D models</h3><p>First sprites baked from the 3D model library replace bare tokens early — units, terrain, zones — through a repeatable 3D→2D bake pipeline. Rough, not final.</p></div>
+          <div class="card scope-item"><span class="sn">11 · ROUGH ART</span><h3>Rough sprites baked from 3D models</h3><p>First sprites baked from the <b>RTS_Game</b> 3D model library (220 GLB + 128 CC-BY Sketchfab models) replace bare tokens early — units, terrain, zones — through a repeatable 3D→2D bake pipeline. Rough, not final.</p></div>
           <div class="card scope-item"><span class="sn">12 · MAP EDITOR</span><h3>In-engine map editor</h3><p>Arrives right after the fun gate, inside the grey-box. Minimal and timeboxed: paint terrain and height tiers, ramps, cover and props, capture zones, staging points; save/load the map format; basic validation.</p></div>
         </div>
 
@@ -585,7 +586,7 @@
       </div>
       <div class="grid g-arch">
         <div class="card arch"><h3>Rendering</h3><p>Fixed isometric camera, no rotation. Terrain as <b>TileMapLayers</b>; units as lightweight <b>Node2D sprites or one custom canvas item drawing baked sprite sheets in batched passes</b>. Keep selection and collision in data, never in the physics server.</p></div>
-        <div class="card arch"><h3>Sprite pipeline (3D→2D)</h3><p>3D models from your library render from the fixed iso angle into <b>sprite atlases</b> — about 8 facings (TBC) with short clips (idle, move, attack, death) mapped to the unit state machine. Rough bakes come first, at lower fidelity; the existing <b>3d-to-2d</b> baker is the starting point. Every model needs a commercial-use licence.</p></div>
+        <div class="card arch"><h3>Sprite pipeline (3D→2D)</h3><p>3D models from the <b>RTS_Game library</b> (220 GLB + 128 CC-BY Sketchfab models) render from the fixed iso angle into <b>sprite atlases</b> — about 8 facings (TBC) with short clips (idle, move, attack, death) mapped to the unit state machine. Rough bakes come first; the existing <b>3d-to-2d</b> baker is the starting point. Owner confirms the library is licensed; the CC-BY subset needs credits, and WARNO-named / Mixamo items need a second look.</p></div>
         <div class="card arch"><h3>Authoritative grid</h3><p>Plain arrays hold blocked flags, terrain cost, cover level, height level, zone id, capture-channel state, and visibility per tile. Tilemaps only mirror the grid; gameplay never reads tilemap internals.</p></div>
         <div class="card arch"><h3>Map format</h3><p>One serializable map format — terrain layers, height tiers, ramps, zones, staging points, props — read at runtime and written by the <b>in-engine map editor</b> that arrives right after the fun gate. Design it for the editor from stage 0.</p></div>
         <div class="card arch"><h3>Fixed simulation tick</h3><p>Unit orders, AI, combat, and economy run at a fixed rate — about <b>20 Hz</b> — decoupled from rendering, with interpolated positions. Keeps behaviour stable under load and makes headless tests possible.</p></div>
@@ -613,9 +614,9 @@
       </div>
       <div class="risks">
         <div class="risk"><div><h3>The grey-box is now a lot bigger</h3><p>Full 12–16-type roster + indirect fire + drones + map editor + all systems + rough art + AI, all at once.</p></div><div class="r-col"><h3>Mitigation</h3><p>Fun gate after stage 3 on the core three types per side, before editor, fog, or full roster; editor timeboxed to paint/place/save/load; remaining units added one at a time; AI starts scripted.</p></div></div>
-        <div class="risk"><div><h3>Five-country roster explosion</h3><p>5 countries × 6–8 types = 30–40 types long-term, plus extra countries later.</p></div><div class="r-col"><h3>Mitigation</h3><p>Shared role templates per country with data-driven stats and real-kit names; the 3D model library + bake pipeline is the content unlock; extra countries only after P5.</p></div></div>
-        <div class="risk"><div><h3>Title conflict: "Dead Ground" is already a Steam game</h3><p>Steam app 778410 and several itch projects use the name — it can't be the paid release title.</p></div><div class="r-col"><h3>Mitigation</h3><p>Keep it as an internal codename only; clear a new title (trademark + Steam/itch search) before any public page. Spot-checks: Salient is taken; Firebreak sits next to FBC: Firebreak; Key Terrain and ORBAT look less crowded.</p></div></div>
-        <div class="risk"><div><h3>3D model licensing for a paid release</h3><p>Not every free or downloaded model allows commercial use.</p></div><div class="r-col"><h3>Mitigation</h3><p>Confirm commercial-use rights for every model before it enters the bake pipeline; record source and licence per model.</p></div></div>
+        <div class="risk"><div><h3>Five-country roster explosion + kit gap</h3><p>5 countries × 6–8 types = 30–40 types long-term, plus extras. The library is strong for US/UK/European and Russian kit but has no obvious Chinese models.</p></div><div class="r-col"><h3>Mitigation</h3><p>Shared role templates per country with data-driven stats and real-kit names; model library + bake pipeline is the content unlock; source Chinese kit later or hold China for a later slot; extra countries only after P5.</p></div></div>
+        <div class="risk"><div><h3>Title &amp; attribution compliance for ORBAT</h3><p>ORBAT looked open in a spot-check (no Steam game; an unrelated model shop uses orbat.eu), but there's no formal search yet — and the 128-model Sketchfab subset is CC-BY-4.0, which requires crediting authors.</p></div><div class="r-col"><h3>Mitigation</h3><p>Formal trademark + domain search on ORBAT before store pages; generate a credits file from phase3/manifest.csv (author + link); keep Key Terrain as a spare.</p></div></div>
+        <div class="risk"><div><h3>Model sources beyond the CC-BY set</h3><p>Owner confirms the library is licensed, but it also contains 17 WARNO-named models and 344 Mixamo animation files — re-verify those specific sources' commercial terms.</p></div><div class="r-col"><h3>Mitigation</h3><p>Audit those sources before the paid release; keep manifests/receipts on file; swap anything unclear for cleared assets.</p></div></div>
         <div class="risk"><div><h3>The 3D→2D sprite pipeline</h3><p>Facing count, animation coverage, consistent camera and lighting, atlas memory across a 12–16-type roster.</p></div><div class="r-col"><h3>Mitigation</h3><p>Decide facings and clip list early; lock one iso camera angle and light rig for all models; rough bakes first; profile atlas memory and draw batches.</p></div></div>
         <div class="risk"><div><h3>Long marches from home staging on a large map</h3><p>Home-only delivery plus ~128×128+ tiles means reinforcements can walk a long way to the front.</p></div><div class="r-col"><h3>Mitigation</h3><p>Road networks, generous vehicle speeds, staging zones placed toward the action, match-length tuning; revisit if the fun gate says it drags.</p></div></div>
         <div class="risk"><div><h3>No population cap</h3><p>Army size floats with the economy and can blow past the 150/side perf budget or turn into a swarm.</p></div><div class="r-col"><h3>Mitigation</h3><p>Tune income equilibrium; stress test up to 150–200/side; watch entity counts in AI-vs-AI runs.</p></div></div>
@@ -652,10 +653,10 @@
         <li><b>No population cap</b> — income alone limits army size; 150/side is the stress-test target, not a rule.</li>
         <li><b>Everything is available from the start</b> — no tech trees, phases, battlegroups, or unlocks.</li>
         <li><b>Real-time only; firefights are lethal and quick</b> (WARNO-like).</li>
-        <li><b>Art = 2D sprites baked from your 3D model library</b> (hundreds of models) via a 3D→2D pipeline; rough baked sprites early. <b>Commercial-use licences must be confirmed.</b></li>
+        <li><b>Art = 2D sprites baked from the RTS_Game 3D model library</b> (220 GLB + 128 CC-BY Sketchfab models) via a 3D→2D pipeline; rough baked sprites early. Owner confirms licensed; CC-BY subset needs credits; WARNO-named / Mixamo items flagged for a second look.</li>
         <li><b>Platforms: this Mac + Windows/Linux desktop,</b> mouse and keyboard.</li>
         <li><b>You write the code; the assistant handles architecture, plans, tests, and reviews.</b> Slow burn, no deadline.</li>
-        <li><b>End goal: paid itch.io demo, then Steam.</b> "Dead Ground" cannot be the commercial title (existing Steam game) — internal codename only; clear a new name before any store page.</li>
+        <li><b>Title: ORBAT (order of battle). End goal: paid itch.io demo, then Steam.</b> The "Dead Ground" codename is retired; formal trademark/domain check before the store page.</li>
         <li><b>After the grey-box:</b> more maps via the editor, the other P5 countries, extra countries later, final art + audio, tutorial, store launch.</li>
       </ol>
     </div>
@@ -666,23 +667,34 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-num">08</span>
-        <h2>Title &amp; codename</h2>
-        <p><b>Conflict found:</b> "Dead Ground" is already a Steam game (app 778410, DIG Games, 2018) and several itch projects use the name — so with a paid itch demo and Steam launch planned, it can't be the commercial title. Keep it as the internal codename for the repo and page, and run a real trademark and store search before clearing a new name. Spot-checks below are not legal clearance.</p>
+        <h2>Title</h2>
+        <p><b>ORBAT</b> — short for <em>order of battle</em>, the roster of forces you call in — is the title. It replaces the retired codename "Dead Ground", which couldn't be used commercially (an existing Steam game, app 778410, and several itch projects already use it). A spot-check found no Steam game called ORBAT; run a formal trademark + domain search before the store page.</p>
       </div>
 
       <div class="name-group">
-        <h3 class="group">Internal codename (not releasable)</h3>
+        <h3 class="group">Chosen title</h3>
         <div class="grid g-names">
           <div class="card nm top">
-            <span class="pick">Codename</span>
-            <div class="nm-title"><h4>Dead Ground</h4><span class="read">noun phrase · taken on Steam</span></div>
-            <p><b>Terrain a defender can't see or shoot into.</b> Still a great description of the fog-of-war, height-tier, and cover pillars — which is why it stays as the internal codename until a cleared commercial title replaces it.</p>
+            <span class="pick">Chosen</span>
+            <div class="nm-title"><h4>ORBAT</h4><span class="read">order of battle · noun</span></div>
+            <p><b>The roster of forces you call in.</b> Five letters, techy and logo-friendly; reads like a command system and doubles as the UI identity. Spot-check: no Steam game found under this name (an unrelated military-model e-shop uses the orbat.eu domain).</p>
           </div>
         </div>
       </div>
 
       <div class="name-group">
-        <h3 class="group">New title candidates — spot-checked</h3>
+        <h3 class="group">Retired codename</h3>
+        <div class="grid g-names">
+          <div class="card nm">
+            <span class="pick retired">Retired</span>
+            <div class="nm-title"><h4>Dead Ground</h4><span class="read">noun phrase · taken on Steam</span></div>
+            <p><b>Terrain a defender can't see or shoot into.</b> Still a great description of the fog-of-war, height-tier, and cover pillars — but an existing Steam game (app 778410) and itch projects use the name, so it's no longer the title.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="name-group">
+        <h3 class="group">Unused spares</h3>
         <div class="grid g-names">
           <div class="card nm">
             <div class="nm-title"><h4>Key Terrain</h4><span class="read">noun phrase · looks open</span></div>
@@ -692,16 +704,6 @@
             <div class="nm-title"><h4>Salient</h4><span class="read">SAY-lee-unt · noun · taken</span></div>
             <p><b>A bulge pushed into enemy lines.</b> One sharp word for territory projecting into contested space — but already taken on Steam (app 5671660).</p>
           </div>
-        </div>
-      </div>
-
-      <div class="name-group">
-        <h3 class="group">Doctrine &amp; jargon</h3>
-        <div class="grid g-names">
-          <div class="card nm">
-            <div class="nm-title"><h4>ORBAT</h4><span class="read">order of battle · looks open</span></div>
-            <p><b>The roster of forces you call in.</b> Five letters, techy and logo-friendly; reads like the name of a command system. No Steam game found in a spot-check (an unrelated military-model e-shop uses the domain).</p>
-          </div>
           <div class="card nm">
             <div class="nm-title"><h4>Firebreak</h4><span class="read">noun · crowded</span></div>
             <p><b>A gap cut to stop fire from spreading.</b> A zone you hold so the enemy's push dies there — but it sits right next to Remedy's <em>FBC: Firebreak</em>, which makes it hard to own.</p>
@@ -710,12 +712,6 @@
             <div class="nm-title"><h4>Overmatch</h4><span class="read">noun</span></div>
             <p><b>The combined-arms advantage you try to create at one point.</b> Aggressive and familiar to military readers; captures the moment a formation breaks.</p>
           </div>
-        </div>
-      </div>
-
-      <div class="name-group">
-        <h3 class="group">Plain &amp; punchy</h3>
-        <div class="grid g-names">
           <div class="card nm">
             <div class="nm-title"><h4>Ground Taken</h4><span class="read">noun phrase</span></div>
             <p><b>Sounds like a war memoir.</b> Clean, plain-English statement of the territory loop, and a natural tagline: <em>every metre is paid for.</em></p>
@@ -731,7 +727,7 @@
         </div>
       </div>
 
-      <p class="nm-note">Recommendation: keep <b>Dead Ground</b> as the internal codename only; shortlist <b>Key Terrain</b> and <b>ORBAT</b> (plus any new ideas) and run a proper trademark + Steam/itch clearance before the first public page.</p>
+      <p class="nm-note">Title settled on <b>ORBAT</b>. Keep <b>Key Terrain</b> among the spares in case a formal search turns up a conflict; the rest of the field is crowded or taken.</p>
     </div>
   </section>
 
@@ -741,7 +737,7 @@
       <div class="sec-head">
         <span class="sec-num">09</span>
         <h2>Open questions</h2>
-        <p>Seven follow-ups from round 4, plus one settled rule. Highlighted options are my proposals.</p>
+        <p>Seven follow-ups left — title and model licensing are now settled. Highlighted options are my proposals.</p>
       </div>
       <div class="grid g-q">
         <div class="card q"><span class="qn">Q1</span><span class="tag">Grey-box pair</span><h3>Which two P5 countries are in the grey-box first?</h3>
@@ -750,14 +746,14 @@
           <ul class="opts"><li class="prop">Two blocs: US/UK/France = combined arms; Russia/China = artillery + mass</li><li>Five distinct doctrines — each country gets its own identity</li><li>Decide country-by-country after the grey-box</li></ul></div>
         <div class="card q"><span class="qn">Q3</span><span class="tag">Roster count</span><h3>How many types per faction in the grey-box?</h3>
           <ul class="opts"><li class="prop">8: line squad, ATGM team, recon/sniper team, light vehicle, IFV, MBT, mortar/artillery, recon drone</li><li>7 — drop the recon/sniper team</li><li>7 — drop the light vehicle / technical</li><li>6 — core three + ATGM team, light vehicle, artillery</li></ul></div>
-        <div class="card q"><span class="qn">Q4</span><span class="tag">Model licences</span><h3>Are the 3D models cleared for commercial use?</h3>
-          <ul class="opts"><li>Yes — all cleared for commercial use</li><li>Mostly — some need replacing before paid release</li><li>Not sure — needs an audit</li><li>No — only usable non-commercially</li></ul></div>
-        <div class="card q"><span class="qn">Q5</span><span class="tag">Sprite bake</span><h3>What should the sprite bake target per unit?</h3>
+        <div class="card q"><span class="qn">Q4</span><span class="tag">Sprite bake</span><h3>What should the sprite bake target per unit?</h3>
           <ul class="opts"><li class="prop">8 facings + a few short clips: idle, move, fire/attack, death</li><li>4 facings for half the sprite work</li><li>16 facings for smoother rotation</li><li>Whatever the existing 3d-to-2d tool does by default</li></ul></div>
-        <div class="card q"><span class="qn">Q6</span><span class="tag">Title</span><h3>Keep Dead Ground as the codename and clear a new title?</h3>
-          <ul class="opts"><li class="prop">Yes — codename for now; shortlist Key Terrain / ORBAT plus new ideas</li><li>Pick a new working title now (give me a shortlist)</li><li>Keep Dead Ground anyway despite the Steam game</li><li>I'll come up with names myself</li></ul></div>
-        <div class="card q"><span class="qn">Q7</span><span class="tag">Map editor</span><h3>How full should the map editor be?</h3>
+        <div class="card q"><span class="qn">Q5</span><span class="tag">Map editor</span><h3>How full should the map editor be?</h3>
           <ul class="opts"><li class="prop">Minimal: paint terrain/tiers/ramps, place zones + staging, save/load</li><li>Plus cover/props painting and a preview mode</li><li>Full tool: multi-map management, validation, test-play button</li></ul></div>
+        <div class="card q"><span class="qn">Q6</span><span class="tag">Fire support</span><h3>Do these fire-support rules work?</h3>
+          <ul class="opts"><li class="prop">Artillery fires without LOS at reduced accuracy, accurately with a spotter; drones are untargetable, vision-only</li><li>Artillery needs a spotter for any indirect fire; drones untargetable</li><li>Drones can be shot down by small-arms fire; artillery needs a spotter</li></ul></div>
+        <div class="card q"><span class="qn">Q7</span><span class="tag">China kit gap</span><h3>The model library has no obvious Chinese kit. Now what?</h3>
+          <ul class="opts"><li class="prop">China stays planned but post-grey-box — source models later</li><li>Swap China for a country the library covers</li><li>Commission / buy Chinese kit before the P5 expansion</li></ul></div>
         <div class="card q done"><span class="qn">✓</span><span class="tag">Capture channel · resolved</span><h3>Which capture-channel rules?</h3>
           <ul class="opts"><li class="prop">Any unit channels · progress decays · capturing units can still shoot</li></ul></div>
       </div>
@@ -767,8 +763,8 @@
 
 <footer>
   <div class="wrap foot">
-    <span class="mono">Dead Ground (codename) · Scoping brief · Draft v4</span>
-    <span>Source of truth: <a href="./scoping-brief.md">scoping-brief.md</a> · <a href="https://github.com/xixingpingisthegreatest-ship-it/dead-ground">GitHub repository</a></span>
+    <span class="mono">ORBAT · Scoping brief · Draft v5</span>
+    <span>Source of truth: <a href="./scoping-brief.md">scoping-brief.md</a> · <a href="https://github.com/xixingpingisthegreatest-ship-it/orbat">GitHub repository</a></span>
   </div>
 </footer>
 
