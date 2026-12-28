@@ -1,10 +1,12 @@
-# ISO_RTS — working title
+# Dead Ground
+
+> **Working title:** *Dead Ground* — terrain a defender can't see or shoot into. Placeholder until a trademark/domain check clears it; see the brief for fallback names.
 
 A modern-military isometric real-time strategy game in **Godot 4 (GDScript)**: command platoons, capture territory to fund reinforcements, and break the enemy with cover, suppression, and morale.
 
 **Status:** Scoping — grey-box prototype next.
 
-- **Scoping brief (web):** https://xixingpingisthegreatest-ship-it.github.io/iso-rts/
+- **Scoping brief (web):** https://xixingpingisthegreatest-ship-it.github.io/dead-ground/
 - **Scoping brief (markdown):** [docs/scoping-brief.md](docs/scoping-brief.md)
 
 ## At a glance

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ISO_RTS — Scoping Brief</title>
-<meta name="description" content="Scoping brief for ISO_RTS: a modern-military isometric RTS in Godot 4 — platoon command, territory income, call-in reinforcements, cover, suppression, morale.">
+<title>Dead Ground — Scoping Brief</title>
+<meta name="description" content="Scoping brief for Dead Ground: a modern-military isometric RTS in Godot 4 — platoon command, territory income, call-in reinforcements, cover, suppression, morale.">
 <meta name="color-scheme" content="dark">
 <style>
   :root {
@@ -344,6 +344,9 @@
     content: "proposed"; font-family: var(--mono); font-size: 9px; letter-spacing: .1em;
     text-transform: uppercase; color: var(--amber); margin-left: 7px; white-space: nowrap;
   }
+  .q.done { border-color: rgba(130,172,124,.4); background: linear-gradient(180deg, rgba(130,172,124,.06), var(--panel) 60%); }
+  .q.done .tag { color: var(--green); }
+  .q.done .opts li.prop::after { content: "chosen"; color: var(--green); }
 
   /* ---------- Footer ---------- */
   footer { border-top: 1px solid var(--line); padding: 34px 0 46px; color: var(--dim); font-size: .88rem; }
@@ -381,7 +384,7 @@
 
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a class="brand" href="#top">ISO<span>_</span>RTS</a>
+    <a class="brand" href="#top">DEAD<span>·</span>GROUND</a>
     <nav class="nav" aria-label="Sections">
       <a href="#pillars">Pillars</a>
       <a href="#loop">Core loop</a>
@@ -401,7 +404,7 @@
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Scoping brief · Draft v1 · Working title</p>
+        <p class="eyebrow">Dead Ground · Scoping brief · Draft v1</p>
         <h1>Command the ground.<br><span class="accent">Fund the fight.</span></h1>
         <p class="lede">A <strong>modern-military isometric RTS</strong> where you command platoons instead of micromanaging soldiers. Capture territory to earn income, call in reinforcements at the points you hold, and break the enemy with <strong>cover, suppression, and morale</strong> — before they break yours.</p>
         <div class="chips">
@@ -614,25 +617,29 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-num">08</span>
-        <h2>Working title candidates</h2>
-        <p>Nine options grouped by angle. None are locked in — the repo and page use <code>ISO_RTS</code> as a placeholder. Before committing to one, check trademark, domain, and Steam/Itch availability; <em>Holdfast</em> and <em>Kestrel</em> are already in use in your other RTS repos and were left out.</p>
+        <h2>Working title</h2>
+        <p><b>Dead Ground</b> is the working title for the repo, page, and project. Run a trademark, domain, and Steam/Itch check before it goes on a store page. The remaining candidates are kept as fallbacks in case it doesn't clear one; <em>Holdfast</em> and <em>Kestrel</em> are already in use in your other RTS repos and were left out.</p>
       </div>
 
       <div class="name-group">
-        <h3 class="group">Top picks</h3>
+        <h3 class="group">Chosen working title</h3>
         <div class="grid g-names">
           <div class="card nm top">
-            <span class="pick">Pick</span>
-            <div class="nm-title"><h4>Salient</h4><span class="read">SAY-lee-unt · noun</span></div>
-            <p><b>A bulge pushed into enemy lines.</b> One sharp word that describes exactly what winning looks like on the map: territory projecting into contested space. Rare in game titles, and it reads well as a stencil logotype.</p>
-          </div>
-          <div class="card nm top">
-            <span class="pick">Pick</span>
+            <span class="pick">Chosen</span>
             <div class="nm-title"><h4>Dead Ground</h4><span class="read">noun phrase</span></div>
             <p><b>Terrain a defender can't see or shoot into.</b> Names the fog-of-war, height-tier, and cover pillars in one evocative phrase. Slightly ominous, very searchable, and works as a cover-line.</p>
           </div>
-          <div class="card nm top">
-            <span class="pick">Pick</span>
+        </div>
+      </div>
+
+      <div class="name-group">
+        <h3 class="group">Runners-up</h3>
+        <div class="grid g-names">
+          <div class="card nm">
+            <div class="nm-title"><h4>Salient</h4><span class="read">SAY-lee-unt · noun</span></div>
+            <p><b>A bulge pushed into enemy lines.</b> One sharp word that describes exactly what winning looks like on the map: territory projecting into contested space. Rare in game titles, and it reads well as a stencil logotype.</p>
+          </div>
+          <div class="card nm">
             <div class="nm-title"><h4>Key Terrain</h4><span class="read">noun phrase</span></div>
             <p><b>The doctrinal term for ground that must be held.</b> Literally names the capture-point economy and states the game's thesis: some dirt is worth more than other dirt.</p>
           </div>
@@ -675,7 +682,7 @@
         </div>
       </div>
 
-      <p class="nm-note">If you want a quick call: <b>Salient</b> as the working title for the repo and the page, with <b>Dead Ground</b> as the runner-up for a more atmospheric store presence.</p>
+      <p class="nm-note">If <b>Dead Ground</b> doesn't clear a trademark or store check, the first fallback is <b>Salient</b>, with <b>Key Terrain</b> behind it.</p>
     </div>
   </section>
 
@@ -685,7 +692,7 @@
       <div class="sec-head">
         <span class="sec-num">09</span>
         <h2>Open questions</h2>
-        <p>Five decisions left before stage 0 can start. Highlighted options are my proposals.</p>
+        <p>Four decisions left before stage 0 can start, and one now settled. Highlighted options are my proposals.</p>
       </div>
       <div class="grid g-q">
         <div class="card q"><span class="qn">Q1</span><span class="tag">Roster</span><h3>Which unit types enter the grey-box?</h3>
@@ -696,8 +703,8 @@
           <ul class="opts"><li class="prop">Geometric tokens with NATO-style symbols</li><li>Simple silhouette sprites</li><li>Plain coloured shapes only</li></ul></div>
         <div class="card q"><span class="qn">Q4</span><span class="tag">Cadence</span><h3>What's your realistic build rhythm?</h3>
           <ul class="opts"><li class="prop">A few evenings a week</li><li>One dedicated day a week</li><li>Full-time sprint</li></ul></div>
-        <div class="card q"><span class="qn">Q5</span><span class="tag">Title</span><h3>What should the project be called?</h3>
-          <ul class="opts"><li class="prop">Salient</li><li>Dead Ground or Key Terrain</li><li>Keep ISO_RTS as the working title</li></ul></div>
+        <div class="card q done"><span class="qn">Q5</span><span class="tag">Title · resolved</span><h3>What should the project be called?</h3>
+          <ul class="opts"><li class="prop">Dead Ground — working title</li></ul></div>
       </div>
     </div>
   </section>
@@ -705,8 +712,8 @@
 
 <footer>
   <div class="wrap foot">
-    <span class="mono">ISO_RTS · Scoping brief · Draft v1</span>
-    <span>Source of truth: <a href="./scoping-brief.md">scoping-brief.md</a> · <a href="https://github.com/xixingpingisthegreatest-ship-it/iso-rts">GitHub repository</a></span>
+    <span class="mono">Dead Ground · Scoping brief · Draft v1</span>
+    <span>Source of truth: <a href="./scoping-brief.md">scoping-brief.md</a> · <a href="https://github.com/xixingpingisthegreatest-ship-it/dead-ground">GitHub repository</a></span>
   </div>
 </footer>
 

@@ -1,6 +1,7 @@
-# ISO_RTS — Scoping Brief
+# Dead Ground — Scoping Brief
 
 **Status:** Draft v1 (post-discovery)
+**Working title:** Dead Ground *(placeholder — run a trademark/domain/Steam check before public use)*
 **Engine:** Godot 4.x, GDScript
 **Mode for v1:** Single-player skirmish vs. AI
 
@@ -133,17 +134,16 @@ Base building, tech trees/upgrades, campaign/story, multiplayer, save/load, audi
 2. **Win condition:** ticket bleed tied to zone majority (proposed) vs. hold-all-zones timer?
 3. **Grey-box visual language:** pure geometric tokens with NATO-style unit symbols, or simple silhouette sprites?
 4. **Cadence:** what's your realistic build cadence (e.g. a few evenings per week)? Affects how finely the build order should be sliced.
-5. **Working title:** keep `ISO_RTS` for now, or name the project? (See candidates in §10.)
+5. **Working title:** ~~keep `ISO_RTS` for now, or name the project?~~ Decided: **Dead Ground** (working title, see §10).
 
-## 10. Working title candidates
+## 10. Working title
 
-`ISO_RTS` is the placeholder used by the repo and the published page. Before committing to a name, check trademark, domain, and Steam/Itch availability. *Holdfast* and *Kestrel* are already used by other RTS repos in this account and were left out.
+**Dead Ground** — terrain a defender can't see or shoot into. Chosen as the working title for the repo, page, and project; it names the fog-of-war, height-tier, and cover pillars in one phrase. Run a trademark, domain, and Steam/Itch check before it goes on a store page. *Holdfast* and *Kestrel* are already used by other RTS repos in this account and were left out.
 
-### Top picks
+### Remaining candidates (if Dead Ground doesn't clear a check)
 | Name | Meaning | Why it fits |
 |---|---|---|
 | **Salient** | A bulge pushed into enemy lines | One sharp word for what winning looks like on the map: territory projecting into contested space. Rare in game titles. |
-| **Dead Ground** | Terrain a defender can't see or shoot into | Names the fog-of-war, height-tier, and cover pillars in one evocative phrase. |
 | **Key Terrain** | Doctrinal term for ground that must be held | Literally names the capture-point economy and the game's thesis. |
 
 ### Doctrine / jargon
@@ -160,4 +160,4 @@ Base building, tech trees/upgrades, campaign/story, multiplayer, save/load, audi
 | **Contested** | — | One word for every zone on the map; common word, harder to own in search. |
 | **Line of Control** | Contested de-facto border | Signals territory control immediately, but long, and the acronym collides with "line of code". |
 
-**Quick call:** *Salient* as the working title, with *Dead Ground* as the runner-up.
+**Decision:** *Dead Ground* — adopted as the working title.
