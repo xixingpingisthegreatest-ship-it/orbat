@@ -4,7 +4,7 @@
 
 A modern-military isometric real-time strategy game in **Godot 4 (GDScript)**: command platoons, capture territory to fund reinforcements, and break the enemy with cover, suppression, and morale.
 
-**Status:** Scoping — grey-box prototype next.
+**Status:** Scoping (brief draft v2) — grey-box prototype next.
 
 - **Scoping brief (web):** https://xixingpingisthegreatest-ship-it.github.io/dead-ground/
 - **Scoping brief (markdown):** [docs/scoping-brief.md](docs/scoping-brief.md)
