@@ -130,7 +130,8 @@
   }
   .zone span {
     position: absolute; top: -9px; left: 8px; background: #0d151a; padding: 0 6px;
-    font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--amber);
+    font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--amber);
+    white-space: nowrap; line-height: 1.5;
   }
   .zone.blue { border-color: rgba(95,162,220,.6); background: rgba(95,162,220,.08); }
   .zone.blue span { color: var(--blue); }
@@ -138,7 +139,7 @@
   .zone.red span { color: var(--red); }
   .z1 { width: 24%; height: 19%; left: 41%; top: 38%; }
   .z2 { width: 20%; height: 16%; left: 12%; top: 58%; }
-  .z3 { width: 19%; height: 16%; right: 9%; top: 17%; }
+  .z3 { width: 23%; height: 19%; right: 8%; top: 17%; }
   .unit {
     position: absolute; width: 24px; height: 24px; display: grid; place-items: center;
     font-family: var(--mono); font-size: 9px; font-weight: 700; z-index: 2;
@@ -154,9 +155,9 @@
   .u3 { left: 6%; top: 50%; }
   .u4 { left: 47%; top: 46%; }
   .u5 { left: 56%; top: 44%; }
-  .u6 { right: 16%; top: 26%; }
-  .u7 { right: 10%; top: 32%; }
-  .u8 { right: 24%; top: 12%; }
+  .u6 { right: 25%; top: 26%; }
+  .u7 { right: 11%; top: 29%; }
+  .u8 { right: 14%; top: 21%; }
   .arrow {
     position: absolute; width: 2px; background: linear-gradient(to top, rgba(230,168,60,.8), rgba(230,168,60,0));
     z-index: 2; transform-origin: bottom center;
@@ -408,7 +409,7 @@
         <span class="corner tl">Sector 04 · 1 : 25 000</span>
         <span class="corner tr">Contested</span>
         <div class="zone blue z2"><span>Bravo · held</span></div>
-        <div class="zone z1"><span>Alpha · capture 62%</span></div>
+        <div class="zone z1"><span>Alpha · 62%</span></div>
         <div class="zone red z3"><span>Charlie · enemy</span></div>
         <span class="arrow a1"></span>
         <span class="arrow a2"></span>
