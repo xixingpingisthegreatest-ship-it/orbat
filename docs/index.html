@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISO_RTS — Scoping Brief</title>
+<meta name="description" content="Scoping brief for ISO_RTS: a modern-military isometric RTS in Godot 4 — platoon command, territory income, call-in reinforcements, cover, suppression, morale.">
+<meta name="color-scheme" content="dark">
+<style>
+  :root {
+    --bg: #0b1014;
+    --bg-2: #0f161b;
+    --panel: #121a20;
+    --panel-2: #16212a;
+    --line: #22303a;
+    --line-2: #314552;
+    --text: #dce4e9;
+    --muted: #92a3af;
+    --dim: #64747f;
+    --amber: #e6a83c;
+    --amber-dim: rgba(230, 168, 60, .12);
+    --blue: #5fa2dc;
+    --blue-dim: rgba(95, 162, 220, .14);
+    --red: #db6b5b;
+    --red-dim: rgba(219, 107, 91, .13);
+    --green: #82ac7c;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --radius: 10px;
+    --wrap: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1100px 520px at 78% -120px, rgba(230, 168, 60, .09), transparent 62%),
+      radial-gradient(900px 480px at -10% 0%, rgba(95, 162, 220, .07), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--amber); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { width: min(100% - 40px, var(--wrap)); margin: 0 auto; }
+  .mono { font-family: var(--mono); }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11, 16, 20, .84);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-in { display: flex; align-items: center; gap: 28px; height: 56px; }
+  .brand {
+    font-family: var(--mono); font-weight: 700; font-size: 15px; letter-spacing: .08em;
+    color: var(--text); white-space: nowrap;
+  }
+  .brand span { color: var(--amber); }
+  .brand:hover { text-decoration: none; color: #fff; }
+  .nav {
+    display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+    -ms-overflow-style: none; flex: 1;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted); padding: 8px 10px; border-radius: 6px; white-space: nowrap;
+    transition: color .15s ease, background .15s ease;
+  }
+  .nav a:hover { color: var(--text); text-decoration: none; background: rgba(255,255,255,.04); }
+  .nav a.active { color: var(--amber); background: var(--amber-dim); }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 76px 0 68px; }
+  .hero-grid {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: 56px; align-items: center;
+  }
+  .eyebrow {
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--amber); margin: 0 0 18px; display: flex; align-items: center; gap: 12px;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--amber); }
+  h1 {
+    margin: 0 0 22px; font-size: clamp(2.5rem, 5.4vw, 4.35rem); line-height: .98;
+    letter-spacing: -.035em; font-weight: 800;
+  }
+  h1 .accent { color: var(--amber); }
+  .lede { margin: 0 0 28px; font-size: 1.13rem; color: var(--muted); max-width: 56ch; }
+  .lede strong { color: var(--text); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px;
+    padding: 5px 12px; background: rgba(255,255,255,.02); white-space: nowrap;
+  }
+  .chip.hot { color: var(--amber); border-color: rgba(230,168,60,.45); background: var(--amber-dim); }
+
+  /* ---------- Tactical board (hero visual) ---------- */
+  .tac {
+    position: relative; aspect-ratio: 5 / 4.4; border: 1px solid var(--line-2); border-radius: 12px;
+    overflow: hidden; background-color: #0d151a;
+    background-image:
+      repeating-linear-gradient(30deg, rgba(146,163,175,.10) 0 1px, transparent 1px 44px),
+      repeating-linear-gradient(-30deg, rgba(146,163,175,.10) 0 1px, transparent 1px 44px),
+      radial-gradient(120% 90% at 50% 40%, rgba(95,162,220,.08), transparent 70%);
+    box-shadow: 0 24px 60px -28px rgba(0,0,0,.8), inset 0 0 0 1px rgba(0,0,0,.35);
+  }
+  .tac::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px);
+  }
+  .tac .corner {
+    position: absolute; font-family: var(--mono); font-size: 10px; letter-spacing: .12em;
+    color: var(--dim); text-transform: uppercase; z-index: 3;
+  }
+  .tac .corner.tl { top: 12px; left: 14px; }
+  .tac .corner.tr { top: 12px; right: 14px; color: var(--amber); }
+  .tac .corner.bl { bottom: 12px; left: 14px; }
+  .tac .corner.br { bottom: 12px; right: 14px; }
+  .zone {
+    position: absolute; border: 1px dashed rgba(230,168,60,.55); border-radius: 6px;
+    background: rgba(230,168,60,.05);
+  }
+  .zone span {
+    position: absolute; top: -9px; left: 8px; background: #0d151a; padding: 0 6px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--amber);
+  }
+  .zone.blue { border-color: rgba(95,162,220,.6); background: rgba(95,162,220,.08); }
+  .zone.blue span { color: var(--blue); }
+  .zone.red { border-color: rgba(219,107,91,.6); background: rgba(219,107,91,.07); }
+  .zone.red span { color: var(--red); }
+  .z1 { width: 24%; height: 19%; left: 41%; top: 38%; }
+  .z2 { width: 20%; height: 16%; left: 12%; top: 58%; }
+  .z3 { width: 19%; height: 16%; right: 9%; top: 17%; }
+  .unit {
+    position: absolute; width: 24px; height: 24px; display: grid; place-items: center;
+    font-family: var(--mono); font-size: 9px; font-weight: 700; z-index: 2;
+    transform: rotate(-8deg);
+  }
+  .unit.inf { background: var(--blue); color: #06121c; border-radius: 4px; }
+  .unit.armor { background: #8fc0ea; color: #06121c; clip-path: polygon(50% 0, 100% 100%, 0 100%); padding-top: 7px; }
+  .unit.enemy-inf { background: var(--red); color: #1c0705; border-radius: 4px; }
+  .unit.enemy-armor { background: #ec8d7f; color: #1c0705; clip-path: polygon(50% 0, 100% 100%, 0 100%); padding-top: 7px; }
+  .unit.hidden { opacity: .0; }
+  .u1 { left: 20%; top: 70%; }
+  .u2 { left: 28%; top: 73%; }
+  .u3 { left: 6%; top: 50%; }
+  .u4 { left: 47%; top: 46%; }
+  .u5 { left: 56%; top: 44%; }
+  .u6 { right: 16%; top: 26%; }
+  .u7 { right: 10%; top: 32%; }
+  .u8 { right: 24%; top: 12%; }
+  .arrow {
+    position: absolute; width: 2px; background: linear-gradient(to top, rgba(230,168,60,.8), rgba(230,168,60,0));
+    z-index: 2; transform-origin: bottom center;
+  }
+  .a1 { height: 24%; left: 34%; top: 47%; transform: rotate(48deg); }
+  .a2 { height: 22%; left: 63%; top: 24%; transform: rotate(-26deg); opacity: .65; }
+  .tac .legend {
+    position: absolute; left: 14px; bottom: 34px; z-index: 3; display: flex; gap: 12px;
+    font-family: var(--mono); font-size: 9px; letter-spacing: .08em; color: var(--dim); text-transform: uppercase;
+  }
+  .tac .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .tac .legend .bl { background: var(--blue); }
+  .tac .legend .rd { background: var(--red); }
+  .tac .legend .am { border: 1px dashed var(--amber); background: transparent; }
+  .tac .scan {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to bottom, transparent 0%, rgba(230,168,60,.06) 50%, transparent 100%);
+    background-size: 100% 220px; background-repeat: no-repeat; background-position: 0 -220px;
+    animation: scan 7s linear infinite;
+  }
+  @keyframes scan { to { background-position: 0 120%; } }
+  @media (prefers-reduced-motion: reduce) { .tac .scan { animation: none; display: none; } }
+
+  /* ---------- Sections ---------- */
+  section.block { padding: 72px 0 8px; border-top: 1px solid var(--line); scroll-margin-top: 56px; }
+  section.block:last-of-type { padding-bottom: 72px; }
+  .sec-head { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin-bottom: 34px; align-items: baseline; }
+  .sec-num { font-family: var(--mono); font-size: 12px; color: var(--amber); letter-spacing: .14em; }
+  .sec-head h2 { margin: 0; font-size: clamp(1.55rem, 2.6vw, 2.05rem); letter-spacing: -.02em; line-height: 1.15; }
+  .sec-head p { grid-column: 2; margin: 6px 0 0; color: var(--muted); max-width: 70ch; }
+
+  /* ---------- Cards ---------- */
+  .grid { display: grid; gap: 14px; }
+  .g-pillars { grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 20px 18px; transition: border-color .18s ease, transform .18s ease;
+  }
+  .card:hover { border-color: var(--line-2); }
+  .card .tag {
+    display: inline-block; font-family: var(--mono); font-size: 10px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--amber); margin-bottom: 10px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 1.02rem; font-weight: 650; letter-spacing: -.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.55; }
+  .card p b, .card p strong { color: var(--text); font-weight: 600; }
+
+  /* ---------- Core loop ---------- */
+  .g-loop { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .step { position: relative; padding-top: 22px; }
+  .step .n {
+    position: absolute; top: 16px; right: 18px; font-family: var(--mono); font-size: 12px;
+    color: var(--dim); letter-spacing: .1em;
+  }
+  .step h3 { padding-right: 34px; }
+  .step .tag { color: var(--blue); }
+
+  /* ---------- Scope ---------- */
+  .scope-cols { display: grid; grid-template-columns: 1.55fr 1fr; gap: 28px; align-items: start; }
+  .g-scope { grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); }
+  .scope-item { padding: 16px 16px 14px; }
+  .scope-item .sn {
+    font-family: var(--mono); font-size: 11px; color: var(--amber); letter-spacing: .1em;
+    display: block; margin-bottom: 6px;
+  }
+  .scope-item h3 { font-size: .97rem; }
+  .scope-item ul { margin: 8px 0 0; padding-left: 16px; color: var(--muted); font-size: .9rem; }
+  .scope-item li { margin: 2px 0; }
+  .scope-item li::marker { color: var(--dim); }
+  .outbox {
+    background: rgba(219,107,91,.05); border: 1px solid rgba(219,107,91,.25); border-radius: var(--radius);
+    padding: 20px; position: sticky; top: 74px;
+  }
+  .outbox h3 {
+    margin: 0 0 4px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--red); font-weight: 600;
+  }
+  .outbox .note { margin: 0 0 14px; color: var(--dim); font-size: .84rem; }
+  .outbox ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
+  .outbox li {
+    font-size: .82rem; color: var(--muted); border: 1px solid var(--line-2);
+    border-radius: 6px; padding: 3px 9px; background: rgba(0,0,0,.18);
+  }
+
+  /* ---------- Build order ---------- */
+  .stages { display: grid; gap: 10px; }
+  .stage {
+    display: grid; grid-template-columns: 46px 1.05fr 1.25fr auto; gap: 16px; align-items: center;
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px 18px;
+  }
+  .stage .k {
+    font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--amber);
+    width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px;
+    background: var(--amber-dim); border: 1px solid rgba(230,168,60,.3);
+  }
+  .stage h3 { margin: 0; font-size: .98rem; font-weight: 650; }
+  .stage h3 small { display: block; font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-top: 3px; }
+  .stage p { margin: 0; color: var(--muted); font-size: .9rem; }
+  .stage p b { color: var(--text); font-weight: 600; }
+  .stage .flag {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--green); border: 1px solid rgba(130,172,124,.35); background: rgba(130,172,124,.08);
+    padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+  }
+
+  /* ---------- Architecture ---------- */
+  .g-arch { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .arch h3 { display: flex; align-items: center; gap: 8px; }
+  .arch h3::before { content: ""; width: 6px; height: 6px; background: var(--amber); border-radius: 1px; flex: none; }
+  .budget {
+    margin-top: 14px; border: 1px solid rgba(95,162,220,.28); background: var(--blue-dim);
+    border-radius: var(--radius); padding: 16px 20px; display: flex; gap: 14px; align-items: baseline;
+    flex-wrap: wrap;
+  }
+  .budget .tag { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+  .budget p { margin: 0; color: var(--muted); font-size: .93rem; flex: 1 1 420px; }
+  .budget p b { color: var(--text); font-weight: 600; }
+
+  /* ---------- Risks ---------- */
+  .risks { display: grid; gap: 10px; }
+  .risk {
+    display: grid; grid-template-columns: 1.05fr 1.5fr; gap: 0;
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  }
+  .risk > div { padding: 15px 20px; }
+  .risk .r-col { border-left: 1px solid var(--line); }
+  .risk h3 { margin: 0 0 3px; font-size: .96rem; font-weight: 650; }
+  .risk .r-col h3 { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--green); font-weight: 500; margin-bottom: 5px; }
+  .risk p { margin: 0; color: var(--muted); font-size: .9rem; }
+  .risk .arrowcol { color: var(--amber); }
+
+  /* ---------- Assumptions ---------- */
+  .assume { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; counter-reset: a; }
+  .assume li {
+    list-style: none; background: var(--panel); border: 1px solid var(--line); border-left: 2px solid var(--amber);
+    border-radius: 8px; padding: 13px 16px 13px 44px; position: relative; color: var(--muted); font-size: .92rem;
+    counter-increment: a;
+  }
+  .assume li::before {
+    content: counter(a, decimal-leading-zero); position: absolute; left: 14px; top: 14px;
+    font-family: var(--mono); font-size: 11px; color: var(--amber);
+  }
+  .assume li b { color: var(--text); font-weight: 600; }
+  .assume { padding: 0; margin: 0; }
+
+  /* ---------- Names ---------- */
+  .name-group { margin-bottom: 26px; }
+  .name-group h3.group {
+    margin: 0 0 12px; font-family: var(--mono); font-size: 11px; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--dim); font-weight: 500;
+  }
+  .g-names { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .nm { position: relative; }
+  .nm .nm-title { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .nm h4 { margin: 0; font-size: 1.28rem; letter-spacing: -.015em; font-weight: 750; }
+  .nm .read { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; color: var(--amber); }
+  .nm p { font-size: .9rem; }
+  .nm.top { border-color: rgba(230,168,60,.4); background: linear-gradient(180deg, rgba(230,168,60,.07), var(--panel) 55%); }
+  .nm .pick {
+    position: absolute; top: 14px; right: 14px; font-family: var(--mono); font-size: 9px;
+    letter-spacing: .12em; text-transform: uppercase; color: #1a1204; background: var(--amber);
+    padding: 3px 7px; border-radius: 4px; font-weight: 700;
+  }
+  .nm-note { margin: 4px 0 0; color: var(--dim); font-size: .85rem; }
+
+  /* ---------- Open questions ---------- */
+  .g-q { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+  .q { position: relative; padding-top: 20px; }
+  .q .qn {
+    position: absolute; top: 14px; right: 16px; font-family: var(--mono); font-size: 11px; color: var(--dim);
+  }
+  .q h3 { padding-right: 30px; }
+  .q .opts { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+  .q .opts li { color: var(--muted); font-size: .88rem; padding-left: 15px; position: relative; }
+  .q .opts li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 1px; background: var(--amber); }
+  .q .opts li.prop { color: var(--text); }
+  .q .opts li.prop::before { background: var(--amber); height: 2px; }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--line); padding: 34px 0 46px; color: var(--dim); font-size: .88rem; }
+  .foot { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; align-items: center; }
+  .foot a { color: var(--muted); }
+  .foot .mono { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 940px) {
+    .hero { padding: 52px 0 46px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .tac { max-width: 560px; }
+    .scope-cols { grid-template-columns: 1fr; }
+    .outbox { position: static; }
+    .stage { grid-template-columns: 40px 1fr auto; }
+    .stage p { grid-column: 2 / -1; }
+    .stage .flag { grid-row: 1; grid-column: 3; }
+    .risk { grid-template-columns: 1fr; }
+    .risk .r-col { border-left: 0; border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 560px) {
+    .wrap { width: min(100% - 28px, var(--wrap)); }
+    .topbar-in { gap: 14px; }
+    section.block { padding-top: 54px; }
+    .sec-head { grid-template-columns: 1fr; }
+    .sec-head p { grid-column: 1; }
+  }
+  @media print {
+    .topbar, .tac .scan { display: none; }
+    body { background: #fff; color: #111; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">ISO<span>_</span>RTS</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#pillars">Pillars</a>
+      <a href="#loop">Core loop</a>
+      <a href="#scope">Grey-box scope</a>
+      <a href="#build">Build order</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#risks">Risks</a>
+      <a href="#assumptions">Assumptions</a>
+      <a href="#names">Names</a>
+      <a href="#questions">Open questions</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Scoping brief · Draft v1 · Working title</p>
+        <h1>Command the ground.<br><span class="accent">Fund the fight.</span></h1>
+        <p class="lede">A <strong>modern-military isometric RTS</strong> where you command platoons instead of micromanaging soldiers. Capture territory to earn income, call in reinforcements at the points you hold, and break the enemy with <strong>cover, suppression, and morale</strong> — before they break yours.</p>
+        <div class="chips">
+          <span class="chip hot">Godot 4 · GDScript</span>
+          <span class="chip">Single-player vs AI</span>
+          <span class="chip">100–150 units / side</span>
+          <span class="chip">2D iso · height tiers</span>
+          <span class="chip">Grey-box next</span>
+        </div>
+      </div>
+
+      <div class="tac" role="img" aria-label="Stylised isometric tactical map showing two forces contesting capture zones Alpha, Bravo and Charlie.">
+        <span class="corner tl">Sector 04 · 1 : 25 000</span>
+        <span class="corner tr">Contested</span>
+        <div class="zone blue z2"><span>Bravo · held</span></div>
+        <div class="zone z1"><span>Alpha · capture 62%</span></div>
+        <div class="zone red z3"><span>Charlie · enemy</span></div>
+        <span class="arrow a1"></span>
+        <span class="arrow a2"></span>
+        <span class="unit inf u1">R</span>
+        <span class="unit inf u2">R</span>
+        <span class="unit armor u3">IFV</span>
+        <span class="unit inf u4">R</span>
+        <span class="unit armor u5">MBT</span>
+        <span class="unit enemy-inf u6">R</span>
+        <span class="unit enemy-inf u7">R</span>
+        <span class="unit enemy-armor u8">MBT</span>
+        <div class="legend"><span><i class="bl"></i>Friendly</span><span><i class="rd"></i>Enemy</span><span><i class="am"></i>Capture zone</span></div>
+        <span class="corner bl">Order: attack-move · formation wedge</span>
+        <span class="corner br">Income +14 / s</span>
+        <div class="scan"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PILLARS ================= -->
+  <section class="block" id="pillars">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>Design pillars</h2>
+        <p>Locked decisions from the scoping session. Anything that contradicts these is out of scope until the grey-box is done.</p>
+      </div>
+      <div class="grid g-pillars">
+        <div class="card"><span class="tag">Setting</span><h3>Modern military</h3><p>Present-day / near-future conventional forces: infantry squads, IFVs, MBTs, recon, mortars. No sci-fi.</p></div>
+        <div class="card"><span class="tag">Fantasy</span><h3>Field commander, not base manager</h3><p>You never build a base. You win ground, and the ground pays for your army.</p></div>
+        <div class="card"><span class="tag">Economy</span><h3>Territory control</h3><p>Held capture zones generate requisition over time. Map control <em>is</em> the economy.</p></div>
+        <div class="card"><span class="tag">Reinforcement</span><h3>Call-ins, with a delay</h3><p>Income buys reinforcements that arrive at held points after a cost and a timer. Losing ground hurts twice.</p></div>
+        <div class="card"><span class="tag">Control</span><h3>Formation / platoon orders</h3><p>Box-select and order groups in formation. Units choose their own targets, cover, and retreats.</p></div>
+        <div class="card"><span class="tag">Combat depth</span><h3>Cover · suppression · morale</h3><p>Position and cohesion matter more than raw DPS. Pinned units can't advance; broken units fall back.</p></div>
+        <div class="card"><span class="tag">Scale</span><h3>100–150 units per side</h3><p>About 300 entities on a busy map. A squad is one simulated entity with cosmetic member sprites.</p></div>
+        <div class="card"><span class="tag">Battlespace</span><h3>2D iso, flat with height tiers</h3><p>Isometric grid with plateaus, cliffs, and ramps. Higher ground sees farther; cliffs block line of sight.</p></div>
+        <div class="card"><span class="tag">Look</span><h3>2D isometric sprites</h3><p>Pre-rendered / hand-made sprites for the final game; geometric tokens in the grey-box.</p></div>
+        <div class="card"><span class="tag">Information</span><h3>Fog of war</h3><p>Only what your units see. Scouting and vision are how you contest ground without dying for it.</p></div>
+        <div class="card"><span class="tag">Mode</span><h3>Single-player only, for now</h3><p>Skirmish vs. a rule-abiding AI opponent. Multiplayer, campaign, and save/load are post-prototype.</p></div>
+        <div class="card"><span class="tag">Target feel</span><h3>15–25 minute matches</h3><p>A decisive skirmish: open by taking ground, peak with massed assaults, end by ticket bleed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CORE LOOP ================= -->
+  <section class="block" id="loop">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>The match loop</h2>
+        <p>Six beats repeat from first contact to the final push.</p>
+      </div>
+      <div class="grid g-loop">
+        <div class="card step"><span class="n">01</span><span class="tag">Open</span><h3>Land with a small force</h3><p>Each side starts with a home staging zone and a token force — enough to scout and take one zone, not enough to hold everything.</p></div>
+        <div class="card step"><span class="n">02</span><span class="tag">Expand</span><h3>Take the zones</h3><p>Move formations onto neutral capture zones — crossroads, village, fuel depot, hill, bridge. Uncontested ownership fills a capture bar and flips the zone.</p></div>
+        <div class="card step"><span class="n">03</span><span class="tag">Earn</span><h3>Turn ground into income</h3><p>Every held zone generates requisition per second, plus a small base trickle so a losing side is never fully locked out.</p></div>
+        <div class="card step"><span class="n">04</span><span class="tag">Spend</span><h3>Call in reinforcements</h3><p>Spend income on new units delivered to held reinforcement points. Call-ins cost time as well as money — lose the map and your reinforcements arrive slower and farther away.</p></div>
+        <div class="card step"><span class="n">05</span><span class="tag">Fight</span><h3>Win the firefight</h3><p>Orders are by formation. Units take cover automatically, suppress and get suppressed, and lose morale under casualties, flanking, and encirclement. Pinned units dig in; broken units fall back.</p></div>
+        <div class="card step"><span class="n">06</span><span class="tag">Win</span><h3>Bleed the tickets</h3><p>Holding more zones than the enemy drains their tickets faster. First side to zero breaks. Target match length: 15–25 minutes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCOPE ================= -->
+  <section class="block" id="scope">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>Grey-box prototype — definition of done</h2>
+        <p>Ten systems, one map, placeholder tokens. If it isn't on this list, it waits for the grey-box to be playable.</p>
+      </div>
+      <div class="scope-cols">
+        <div class="grid g-scope">
+          <div class="card scope-item"><span class="sn">01 · MAP</span><h3>One tiered isometric map</h3><p>Flat 2D grid with 2–3 height tiers joined by ramps; 5–7 capture zones (3–5 neutral).</p>
+            <ul><li>Open ground, road (speed bonus), forest (slow + cover), buildings (cover, blocked), water/cliff (blocked)</li></ul></div>
+          <div class="card scope-item"><span class="sn">02 · UNITS</span><h3>Three placeholder unit types</h3><p>Each type is a data resource, so new ones are data and not code.</p>
+            <ul><li><b>Rifle squad</b> — one entity, cosmetic members; uses cover, weak suppression</li><li><b>IFV/APC</b> — fast, suppresses infantry, weak to tanks</li><li><b>MBT</b> — heavy armour; vulnerable in close and forest terrain</li></ul></div>
+          <div class="card scope-item"><span class="sn">03 · ORDERS</span><h3>Formation command</h3><p>Box-select and shift-add; right-click moves the group in formation with spacing and facing; attack-move, attack target, stop, hold.</p>
+            <ul><li>Control groups 1–9, double-tap to centre the camera</li><li>Units auto-acquire targets, auto-seek cover, auto-fall back when broken</li></ul></div>
+          <div class="card scope-item"><span class="sn">04 · MOVEMENT</span><h3>Flow-field pathing</h3><p>One flow field per group order, shared by the whole platoon. Ramps connect height tiers.</p>
+            <ul><li>Local separation so formations don't stack</li><li>Terrain costs: roads faster, forest slower, vehicles restricted</li></ul></div>
+          <div class="card scope-item"><span class="sn">05 · COMBAT</span><h3>Cover, suppression, morale</h3><p>Weapons carry range, damage, armour type, rate of fire, accuracy, and suppression value.</p>
+            <ul><li><b>Cover</b> — none / half / full per tile, facing-aware</li><li><b>Suppression</b> — builds under fire, cuts accuracy and speed, pins the unit in place, recovers when fire lifts</li><li><b>Morale</b> — drops from casualties, suppression, flanking; at threshold the unit routs and rallies near allies</li></ul></div>
+          <div class="card scope-item"><span class="sn">06 · ECONOMY</span><h3>Zones and call-ins</h3><p>Zone ownership, capture progress, income tick, and a call-in panel showing cost, delivery time, and population.</p>
+            <ul><li>Delivered to held reinforcement points, arriving in formation</li><li>Population cap so 100–150 per side stays a hard ceiling</li></ul></div>
+          <div class="card scope-item"><span class="sn">07 · FOG OF WAR</span><h3>Vision grid</h3><p>Per-team visibility: unexplored, explored-not-visible, visible.</p>
+            <ul><li>Per-unit vision; higher tiers see farther; forest blocks or shortens sight</li><li>Hidden enemies can't be targeted; last-known-position ghosts are a stretch goal</li></ul></div>
+          <div class="card scope-item"><span class="sn">08 · OPPONENT</span><h3>Rule-abiding skirmish AI</h3><p>Utility scoring over zones every few seconds, using the same order API and economy as the player.</p>
+            <ul><li>Grab undefended zones, defend threatened ones, mass and push</li><li>Spends income by priority: reinforce, seize, mass, attack</li></ul></div>
+          <div class="card scope-item"><span class="sn">09 · HUD</span><h3>Minimum viable interface</h3><p>Income, requisition, population, and tickets up top; a zone-control strip; call-in panel; minimap with click-to-jump; selection state bars.</p>
+            <ul><li>Health, morale, and suppression on the selected unit</li><li>Alerts for zone losses and contacts</li></ul></div>
+          <div class="card scope-item"><span class="sn">10 · WIN / LOSE</span><h3>Ticket bleed and restart</h3><p>Control of zones drains the enemy ticket pool. Win or lose overlay with an instant rematch, no relaunch.</p></div>
+        </div>
+
+        <aside class="outbox" aria-label="Out of scope">
+          <h3>Explicitly out of scope</h3>
+          <p class="note">Parked until after the grey-box is playable.</p>
+          <ul>
+            <li>Base building</li><li>Tech trees / upgrades</li><li>Campaign &amp; story</li><li>Multiplayer</li>
+            <li>Save / load</li><li>Audio polish</li><li>Final art &amp; animation</li><li>Air &amp; naval layer</li>
+            <li>Multiple maps</li><li>Difficulty settings</li><li>Tutorial</li><li>Persistence</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BUILD ORDER ================= -->
+  <section class="block" id="build">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>Build order</h2>
+        <p>Seven stages, each one playable. Combat depth values start at zero (damage only) and get switched on at stage 3, so the movement and economy loops are proven before morale enters the picture.</p>
+      </div>
+      <div class="stages">
+        <div class="stage"><span class="k">0</span><div><h3>Skeleton<small>Grid · camera · data</small></h3></div><p>Isometric grid map, tile layers, height tiers, camera pan/zoom, authoritative terrain data grid, debug overlay.</p><span class="flag">Playable</span></div>
+        <div class="stage"><span class="k">1</span><div><h3>Movement<small>Select · formation · path</small></h3></div><p>Placeholder units, box-select, formation move, flow-field pathing with ramps, control groups, and a bridge stress test.</p><span class="flag">Playable</span></div>
+        <div class="stage"><span class="k">2</span><div><h3>Economy<small>Capture · income · call-ins</small></h3></div><p>Capture zones, income ticks, call-in panel with costs and delivery timers, population cap, ticket bleed and win/lose.</p><span class="flag">Playable</span></div>
+        <div class="stage"><span class="k">3</span><div><h3>Combat<small>Cover · suppression · morale</small></h3></div><p>Range and auto-targeting, cover by tile, suppression meter and pinned state, morale and rout; three unit types with counters. Tune via headless sims.</p><span class="flag">Playable</span></div>
+        <div class="stage"><span class="k">4</span><div><h3>Information<small>Fog of war · minimap</small></h3></div><p>Visibility grid with dirty-cell updates, fog overlay, minimap with zones and unit dots, zone-loss and contact alerts.</p><span class="flag">Playable</span></div>
+        <div class="stage"><span class="k">5</span><div><h3>Opponent<small>AI · 150/side stress test</small></h3></div><p>Utility-based skirmish AI, AI-vs-AI headless harness, 150-units-per-side stress run on the bridge map, performance pass.</p><span class="flag">Playable</span></div>
+        <div class="stage"><span class="k">6</span><div><h3>Polish<small>HUD · feedback · bugs</small></h3></div><p>Complete HUD, selection and combat feedback, restart flow, bug pass, and a definition-of-done review against this page.</p><span class="flag">Grey-box done</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ARCHITECTURE ================= -->
+  <section class="block" id="architecture">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2>Technical architecture</h2>
+        <p>Godot 4, GDScript, 2D renderer. The governing idea: the simulation is plain data on a fixed tick, and nodes are only there to draw it.</p>
+      </div>
+      <div class="grid g-arch">
+        <div class="card arch"><h3>Rendering</h3><p>Fixed isometric camera, no rotation. Terrain as <b>TileMapLayers</b>; units as lightweight <b>Node2D tokens or one custom canvas item drawing every token in batched passes</b>. Keep selection and collision in data, never in the physics server.</p></div>
+        <div class="card arch"><h3>Authoritative grid</h3><p>Plain arrays hold blocked flags, terrain cost, cover level, height level, zone id, and visibility per tile. Tilemaps only mirror the grid; gameplay never reads tilemap internals.</p></div>
+        <div class="card arch"><h3>Fixed simulation tick</h3><p>Unit orders, AI, combat, and economy run at a fixed rate — about <b>20 Hz</b> — decoupled from rendering, with interpolated positions. Keeps behaviour stable under load and makes headless tests possible.</p></div>
+        <div class="card arch"><h3>Pathfinding</h3><p>Grid Dijkstra <b>flow field per group order</b>, built from the destination tile and its formation slots so a whole platoon shares one field. Ramp edges join height tiers. Local separation steering keeps slots from stacking.</p></div>
+        <div class="card arch"><h3>Data-driven units</h3><p>Each unit type is a Godot <b>Resource</b>: stats, weapon blocks, armour type, speed, vision, call-in cost, token visuals. Adding a unit is a new resource file, not new code.</p></div>
+        <div class="card arch"><h3>Unit state machine</h3><p>Idle, moving, attack-move, attack-target, pinned, retreating, dead — with sub-behaviours for cover-seeking and target selection. The same order API serves the player and the AI.</p></div>
+        <div class="card arch"><h3>Skirmish AI</h3><p>Utility score per zone — value × threat × distance × need — re-evaluated every 2–5 seconds. Issues the same move, attack, and call-in commands a player would. <b>AI-vs-AI headless runs</b> are the balancing and regression harness.</p></div>
+        <div class="card arch"><h3>Fog of war</h3><p>Per-team visibility grid updated from dirty cells around vision sources, drawn as a single overlay layer or shader. Units are never hidden one node at a time.</p></div>
+      </div>
+      <div class="budget">
+        <span class="tag">Performance budget</span>
+        <p><b>300 entities at 20 Hz</b> is comfortable in GDScript if node count stays low and per-tick allocations stay near zero. The stress test is built in stage 1, not bolted on at the end.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RISKS ================= -->
+  <section class="block" id="risks">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">06</span>
+        <h2>Key risks &amp; mitigations</h2>
+        <p>The things most likely to sink the grey-box, and what the plan does about each.</p>
+      </div>
+      <div class="risks">
+        <div class="risk"><div><h3>The grey-box is overloaded</h3><p>Formations + cover/suppression/morale + fog of war + skirmish AI all at once.</p></div><div class="r-col"><h3>Mitigation</h3><p>Staged plan; combat depth starts at damage-only and is switched on in stage 3; AI starts as scripted zone pushes before utility scoring.</p></div></div>
+        <div class="risk"><div><h3>Crowding on ramps and chokepoints</h3><p>Hundreds of units shoving through one bridge breaks naive pathing.</p></div><div class="r-col"><h3>Mitigation</h3><p>Flow fields + formation spacing + separation steering; a dedicated bridge/ramp stress map from stage 1.</p></div></div>
+        <div class="risk"><div><h3>Height tiers versus 2D sprites</h3><p>Layering, sorting, and line of sight across cliffs are easy to get wrong.</p></div><div class="r-col"><h3>Mitigation</h3><p>One simple rule: higher tiers see farther, cliffs block line of sight except along ramps. Tier edges stay visually explicit.</p></div></div>
+        <div class="risk"><div><h3>Pre-rendered art cost (later)</h3><p>A large roster means many directional animations.</p></div><div class="r-col"><h3>Mitigation</h3><p>Not a grey-box concern. Before real art begins, build a 3D-to-sprite-sheet render pipeline with tight silhouette reuse.</p></div></div>
+        <div class="risk"><div><h3>GDScript performance at scale</h3><p>Per-node logic and allocations get expensive around 300 entities.</p></div><div class="r-col"><h3>Mitigation</h3><p>Entity data in arrays and objects, one batched draw pass, fixed 20 Hz tick, headless AI-vs-AI benchmarking from stage 1.</p></div></div>
+        <div class="risk"><div><h3>Scope creep</h3><p>Every new unit, map, or system feels cheap until it needs balancing and art.</p></div><div class="r-col"><h3>Mitigation</h3><p>This page is the contract. Anything not in the grey-box scope goes on a "post-prototype" list, not into the sprint.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ASSUMPTIONS ================= -->
+  <section class="block" id="assumptions">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">07</span>
+        <h2>Assumptions to confirm</h2>
+        <p>Inferred during scoping rather than explicitly chosen. Correct any that are wrong before stage 0 starts.</p>
+      </div>
+      <ol class="assume">
+        <li><b>Capture-point income is in the grey-box.</b> Territory control was chosen as the economy; income feeds call-ins.</li>
+        <li><b>At least 2–3 combat unit types</b> are needed for suppression and cover to matter: rifle squad, IFV/APC, MBT proposed.</li>
+        <li><b>Win condition is ticket bleed</b> tied to zone control; target match length 15–25 minutes.</li>
+        <li><b>A squad is one simulated entity</b> with cosmetic member sprites, not 5–6 individually simulated soldiers.</li>
+        <li><b>The AI plays by the same rules</b> as the player: same economy, same order API.</li>
+        <li><b>One prototype map</b> with 5–7 capture zones and 2–3 height tiers.</li>
+        <li><b>No timeline is assumed yet</b> — the build order is sliced by stage, not by date.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= NAMES ================= -->
+  <section class="block" id="names">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">08</span>
+        <h2>Working title candidates</h2>
+        <p>Nine options grouped by angle. None are locked in — the repo and page use <code>ISO_RTS</code> as a placeholder. Before committing to one, check trademark, domain, and Steam/Itch availability; <em>Holdfast</em> and <em>Kestrel</em> are already in use in your other RTS repos and were left out.</p>
+      </div>
+
+      <div class="name-group">
+        <h3 class="group">Top picks</h3>
+        <div class="grid g-names">
+          <div class="card nm top">
+            <span class="pick">Pick</span>
+            <div class="nm-title"><h4>Salient</h4><span class="read">SAY-lee-unt · noun</span></div>
+            <p><b>A bulge pushed into enemy lines.</b> One sharp word that describes exactly what winning looks like on the map: territory projecting into contested space. Rare in game titles, and it reads well as a stencil logotype.</p>
+          </div>
+          <div class="card nm top">
+            <span class="pick">Pick</span>
+            <div class="nm-title"><h4>Dead Ground</h4><span class="read">noun phrase</span></div>
+            <p><b>Terrain a defender can't see or shoot into.</b> Names the fog-of-war, height-tier, and cover pillars in one evocative phrase. Slightly ominous, very searchable, and works as a cover-line.</p>
+          </div>
+          <div class="card nm top">
+            <span class="pick">Pick</span>
+            <div class="nm-title"><h4>Key Terrain</h4><span class="read">noun phrase</span></div>
+            <p><b>The doctrinal term for ground that must be held.</b> Literally names the capture-point economy and states the game's thesis: some dirt is worth more than other dirt.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="name-group">
+        <h3 class="group">Doctrine &amp; jargon</h3>
+        <div class="grid g-names">
+          <div class="card nm">
+            <div class="nm-title"><h4>ORBAT</h4><span class="read">order of battle</span></div>
+            <p><b>The roster of forces you call in.</b> Five letters, techy and logo-friendly; reads like the name of a command system. Also doubles as the game's UI identity.</p>
+          </div>
+          <div class="card nm">
+            <div class="nm-title"><h4>Firebreak</h4><span class="read">noun</span></div>
+            <p><b>A gap cut to stop fire from spreading.</b> A zone you hold so the enemy's push dies there. Sits naturally beside an amber-on-charcoal palette.</p>
+          </div>
+          <div class="card nm">
+            <div class="nm-title"><h4>Overmatch</h4><span class="read">noun</span></div>
+            <p><b>The combined-arms advantage you try to create at one point.</b> Aggressive and familiar to military readers; captures the moment a formation breaks.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="name-group">
+        <h3 class="group">Plain &amp; punchy</h3>
+        <div class="grid g-names">
+          <div class="card nm">
+            <div class="nm-title"><h4>Ground Taken</h4><span class="read">noun phrase</span></div>
+            <p><b>Sounds like a war memoir.</b> Clean, plain-English statement of the territory loop, and a natural tagline: <em>every metre is paid for.</em></p>
+          </div>
+          <div class="card nm">
+            <div class="nm-title"><h4>Contested</h4><span class="read">adjective</span></div>
+            <p><b>One word for every zone on the map.</b> Instantly legible and memorable, though as a common word it is harder to own in search.</p>
+          </div>
+          <div class="card nm">
+            <div class="nm-title"><h4>Line of Control</h4><span class="read">noun phrase</span></div>
+            <p><b>The real term for a contested de-facto border.</b> Signals territory control immediately, but it's long, and the acronym collides with "line of code".</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="nm-note">If you want a quick call: <b>Salient</b> as the working title for the repo and the page, with <b>Dead Ground</b> as the runner-up for a more atmospheric store presence.</p>
+    </div>
+  </section>
+
+  <!-- ================= OPEN QUESTIONS ================= -->
+  <section class="block" id="questions">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">09</span>
+        <h2>Open questions</h2>
+        <p>Five decisions left before stage 0 can start. Highlighted options are my proposals.</p>
+      </div>
+      <div class="grid g-q">
+        <div class="card q"><span class="qn">Q1</span><span class="tag">Roster</span><h3>Which unit types enter the grey-box?</h3>
+          <ul class="opts"><li class="prop">Rifle squad, IFV, MBT (three types)</li><li>Add a mortar team for dedicated suppression</li><li>Two types only — squad and IFV</li></ul></div>
+        <div class="card q"><span class="qn">Q2</span><span class="tag">Victory</span><h3>How does a match end?</h3>
+          <ul class="opts"><li class="prop">Ticket bleed from holding a majority of zones</li><li>Hold all zones for a timer</li><li>Annihilation of enemy forces (no tickets)</li></ul></div>
+        <div class="card q"><span class="qn">Q3</span><span class="tag">Placeholder art</span><h3>What do grey-box units look like?</h3>
+          <ul class="opts"><li class="prop">Geometric tokens with NATO-style symbols</li><li>Simple silhouette sprites</li><li>Plain coloured shapes only</li></ul></div>
+        <div class="card q"><span class="qn">Q4</span><span class="tag">Cadence</span><h3>What's your realistic build rhythm?</h3>
+          <ul class="opts"><li class="prop">A few evenings a week</li><li>One dedicated day a week</li><li>Full-time sprint</li></ul></div>
+        <div class="card q"><span class="qn">Q5</span><span class="tag">Title</span><h3>What should the project be called?</h3>
+          <ul class="opts"><li class="prop">Salient</li><li>Dead Ground or Key Terrain</li><li>Keep ISO_RTS as the working title</li></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="mono">ISO_RTS · Scoping brief · Draft v1</span>
+    <span>Source of truth: <a href="./scoping-brief.md">scoping-brief.md</a> · <a href="https://github.com/xixingpingisthegreatest-ship-it/iso-rts">GitHub repository</a></span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var sections = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+    function setActive(id) {
+      links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var visible = {};
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+        for (var i = 0; i < sections.length; i++) {
+          if (visible[sections[i].id]) { setActive(sections[i].id); return; }
+        }
+      }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+      sections.forEach(function (s) { obs.observe(s); });
+    }
+
+    // Keep the active nav item in view on narrow screens.
+    function reveal(a) {
+      if (!a || !a.scrollIntoView) return;
+      var nav = a.parentElement;
+      if (nav.scrollWidth > nav.clientWidth) {
+        var left = a.offsetLeft - nav.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+        nav.scrollTo({ left: left, behavior: 'smooth' });
+      }
+    }
+    links.forEach(function (a) {
+      a.addEventListener('click', function () { setActive(a.getAttribute('href').slice(1)); reveal(a); });
+    });
+  })();
+</script>
+</body>
+</html>
