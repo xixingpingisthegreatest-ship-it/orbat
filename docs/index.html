@@ -340,6 +340,10 @@
   .q .opts li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 1px; background: var(--amber); }
   .q .opts li.prop { color: var(--text); }
   .q .opts li.prop::before { background: var(--amber); height: 2px; }
+  .q .opts li.prop::after {
+    content: "proposed"; font-family: var(--mono); font-size: 9px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--amber); margin-left: 7px; white-space: nowrap;
+  }
 
   /* ---------- Footer ---------- */
   footer { border-top: 1px solid var(--line); padding: 34px 0 46px; color: var(--dim); font-size: .88rem; }
