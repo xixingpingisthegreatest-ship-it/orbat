@@ -412,15 +412,15 @@
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Dead Ground · Scoping brief · Draft v2</p>
+        <p class="eyebrow">Dead Ground · Scoping brief · Draft v3</p>
         <h1>Command the ground.<br><span class="accent">Fund the fight.</span></h1>
-        <p class="lede">A <strong>modern-military isometric RTS</strong> in the <strong>WARNO / Steel Division</strong> mould, played at platoon scale. Hold ground to fund call-ins at captured reinforcement zones, and beat a second, distinct army with <strong>cover, suppression, morale, and combined arms</strong> — before they break yours.</p>
+        <p class="lede">A <strong>modern-military isometric RTS</strong> in the <strong>WARNO / Steel Division</strong> mould, played at platoon scale. Hold ground to fund call-ins from home staging, and beat a contrasting, real-world army with <strong>cover, suppression, morale, and combined arms</strong> — before they break yours.</p>
         <div class="chips">
           <span class="chip hot">Godot 4 · GDScript</span>
           <span class="chip">Single-player vs AI</span>
-          <span class="chip">100–150 units / side</span>
-          <span class="chip">2D iso · height tiers</span>
-          <span class="chip">Two distinct factions</span>
+          <span class="chip">Real-world factions</span>
+          <span class="chip">Large maps · 128×128+</span>
+          <span class="chip">Income-limited · no pop cap</span>
           <span class="chip">Grey-box next</span>
         </div>
       </div>
@@ -458,21 +458,24 @@
         <p>Locked decisions from the scoping session. Anything that contradicts these is out of scope until the grey-box is done.</p>
       </div>
       <div class="grid g-pillars">
-        <div class="card"><span class="tag">Setting</span><h3>Modern military, two factions</h3><p>Present-day / near-future conventional forces. Two fully distinct factions face off in the grey-box. No sci-fi.</p></div>
-        <div class="card"><span class="tag">Feel reference</span><h3>WARNO · Steel Division</h3><p>Realistic weapons, ranges, and line of sight matter; territory funds the army; firefights are lethal; combined arms wins.</p></div>
+        <div class="card"><span class="tag">Setting</span><h3>Modern military, real-world factions</h3><p>Present-day / near-future conventional forces. Two <b>real countries with real kit</b> face off in the grey-box. No sci-fi.</p></div>
+        <div class="card"><span class="tag">Factions</span><h3>Doctrine split, not tech split</h3><p>One faction is armour / combined-arms heavy; the other leans on infantry, ambush, and artillery. Asymmetric rosters, not mirrored ones.</p></div>
+        <div class="card"><span class="tag">Feel reference</span><h3>WARNO · Steel Division</h3><p>Realistic weapons, ranges, and line of sight matter; territory funds the army; firefights are lethal and quick; combined arms wins.</p></div>
         <div class="card"><span class="tag">Fantasy</span><h3>Field commander, not base manager</h3><p>You never build a base. You win ground, and the ground pays for your army.</p></div>
-        <div class="card"><span class="tag">Economy</span><h3>Territory control</h3><p>Held capture zones generate requisition over time. Map control <em>is</em> the economy.</p></div>
-        <div class="card"><span class="tag">Reinforcement</span><h3>Call-ins to reinforcement zones</h3><p>Income buys reinforcements delivered to dedicated reinforcement zones — home staging plus captured depots and airfields — after a cost and a timer. Lose the zone, lose the delivery point.</p></div>
+        <div class="card"><span class="tag">Economy</span><h3>Territory control, by channel</h3><p>Held capture zones generate requisition over time. Capturing is a channel that breaks if the unit moves or takes fire.</p></div>
+        <div class="card"><span class="tag">Reinforcement</span><h3>Call-ins from home staging only</h3><p>Income buys reinforcements delivered at your home staging zone — the single delivery point. They then march to the front. No forward depots.</p></div>
+        <div class="card"><span class="tag">Access</span><h3>Everything from minute one</h3><p>Every unit is available from the start; income is the only limit. No tech tree, no phases, no battlegroups.</p></div>
+        <div class="card"><span class="tag">Army ceiling</span><h3>No pop cap — income limits</h3><p>Army size floats with the economy. ~100–150 units per side is the stress-test target, not a hard rule.</p></div>
         <div class="card"><span class="tag">Control</span><h3>Formation orders, real-time only</h3><p>Box-select and order platoons in formation. No pause and no speed toggles — units handle targeting, cover, and retreat on their own.</p></div>
-        <div class="card"><span class="tag">Combat depth</span><h3>Cover · suppression · morale</h3><p>Position and cohesion matter more than raw DPS. Pinned units can't advance; broken units rout to the nearest held zone.</p></div>
+        <div class="card"><span class="tag">Combat depth</span><h3>Cover · suppression · morale</h3><p>Lethal, quick firefights: well-placed fire kills in seconds. Pinned units can't advance; broken units rout to the nearest held zone.</p></div>
         <div class="card"><span class="tag">Casualties</span><h3>Squads drop members, vehicles disable</h3><p>A squad's firepower falls as its members are lost. Vehicles are mobility-killed (still firing, can't move) or destroyed outright.</p></div>
-        <div class="card"><span class="tag">Roster</span><h3>6–8 types per side, eventually</h3><p>Infantry variants, light vehicles / technicals, IFV + MBT, mortars / artillery, helicopters / air support, recon drones. Grey-box: 3 types per faction.</p></div>
-        <div class="card"><span class="tag">Scale</span><h3>100–150 units per side</h3><p>About 300 entities on a busy map. A squad is one simulated entity with a member count and cosmetic member sprites.</p></div>
-        <div class="card"><span class="tag">Battlespace</span><h3>2D iso, flat with height tiers</h3><p>Plateaus, cliffs, and ramps. Higher tiers see farther and shoot farther and more accurately; cliffs block line of sight except along ramps.</p></div>
-        <div class="card"><span class="tag">Look</span><h3>2D isometric sprites</h3><p>Pre-rendered / hand-made sprites for the final game; geometric tokens in the grey-box.</p></div>
+        <div class="card"><span class="tag">Roster</span><h3>6–8 types per side, eventually</h3><p>Infantry variants, light vehicles / technicals, IFV + MBT, mortars / artillery, recon drones. No helicopters or air support. Grey-box: 3 asymmetric types per faction.</p></div>
+        <div class="card"><span class="tag">Scale</span><h3>~100–150 units per side</h3><p>About 300 entities on a busy map. A squad is one simulated entity with a member count and cosmetic member sprites.</p></div>
+        <div class="card"><span class="tag">Battlespace</span><h3>2D iso, large map, height tiers</h3><p>~128×128+ tiles with plateaus, cliffs, and ramps. Higher tiers see farther and shoot farther and more accurately; cliffs block line of sight except along ramps.</p></div>
+        <div class="card"><span class="tag">Look</span><h3>Rough art early, 2D iso sprites final</h3><p>A rough art pass — simple sprites and tiles — lands early in the grey-box, not bare tokens. Final art is pre-rendered / hand-made 2D iso sprites.</p></div>
         <div class="card"><span class="tag">Information</span><h3>Fog of war</h3><p>Only what your units see. Scouting and vision are how you contest ground without dying for it.</p></div>
-        <div class="card"><span class="tag">Mode</span><h3>Single-player only, for now</h3><p>Skirmish vs. a rule-abiding AI opponent. Multiplayer, campaign, and save/load are post-prototype. Target match length: 15–25 minutes.</p></div>
-        <div class="card"><span class="tag">After the grey-box</span><h3>More maps &amp; roster</h3><p>If the grey-box is fun, the #1 next step is content breadth: more maps and a wider roster. That makes map tooling and the sprite pipeline prerequisites.</p></div>
+        <div class="card"><span class="tag">Mode</span><h3>Single-player only, for now</h3><p>Skirmish vs. a rule-abiding AI opponent on this Mac, Windows, and Linux. Target match length: 15–25 minutes.</p></div>
+        <div class="card"><span class="tag">After the grey-box</span><h3>In-engine map editor, then roster</h3><p>#1 next step is an in-engine map editor, then more maps and a wider roster. Slow burn, no deadline; you write the code, the assistant assists.</p></div>
       </div>
     </div>
   </section>
@@ -487,11 +490,11 @@
       </div>
       <div class="grid g-loop">
         <div class="card step"><span class="n">01</span><span class="tag">Open</span><h3>Land with a small force</h3><p>Each side starts with a home staging zone and a token force — enough to scout and take one zone, not enough to hold everything.</p></div>
-        <div class="card step"><span class="n">02</span><span class="tag">Expand</span><h3>Take the zones</h3><p>Move formations onto neutral capture zones — crossroads, village, fuel depot, hill, bridge. Uncontested ownership fills a capture bar and flips the zone.</p></div>
+        <div class="card step"><span class="n">02</span><span class="tag">Expand</span><h3>Take the zones</h3><p>Move formations onto neutral capture zones — crossroads, village, fuel depot, hill, bridge. A unit must stand in the zone and stay out of fire to fill the capture bar; moving or taking fire breaks the channel.</p></div>
         <div class="card step"><span class="n">03</span><span class="tag">Earn</span><h3>Turn ground into income</h3><p>Every held zone generates requisition per second, plus a small base trickle so a losing side is never fully locked out.</p></div>
-        <div class="card step"><span class="n">04</span><span class="tag">Spend</span><h3>Call in at reinforcement zones</h3><p>Spend income on new units delivered to dedicated reinforcement zones — home staging, or neutral depots and airfields you capture. Call-ins cost time as well as money, and losing a zone closes that delivery point.</p></div>
-        <div class="card step"><span class="n">05</span><span class="tag">Fight</span><h3>Win the firefight</h3><p>Orders go in by formation. Units take cover automatically, suppress and get suppressed, and lose members and morale under fire, flanking, and encirclement. Broken units rout to the nearest held zone and can't be ordered until they rally.</p></div>
-        <div class="card step"><span class="n">06</span><span class="tag">Win</span><h3>Bleed the tickets</h3><p>Holding more zones than the enemy drains their tickets faster. First side to zero breaks. Target match length: 15–25 minutes.</p></div>
+        <div class="card step"><span class="n">04</span><span class="tag">Spend</span><h3>Call in from home staging</h3><p>Spend income on any unit — the whole roster is available from minute one, limited only by income. Reinforcements arrive at your home staging zone and march to the front.</p></div>
+        <div class="card step"><span class="n">05</span><span class="tag">Fight</span><h3>Win the firefight</h3><p>Orders go in by formation. Units take cover automatically, suppress and get suppressed, and lose members and morale under fire, flanking, and encirclement. Broken units rout to the nearest held zone, rally only once it's safe, and disperse if cut off.</p></div>
+        <div class="card step"><span class="n">06</span><span class="tag">Win</span><h3>Bleed the tickets</h3><p>Holding more zones than the enemy drains their tickets faster. First side to zero loses. Target match length: 15–25 minutes.</p></div>
       </div>
     </div>
   </section>
@@ -502,39 +505,40 @@
       <div class="sec-head">
         <span class="sec-num">03</span>
         <h2>Grey-box prototype — definition of done</h2>
-        <p>Ten systems, one map, two factions, placeholder tokens. Done means you want a rematch and can see the next step — not that every system is polished. If it isn't on this list, it waits.</p>
+        <p>Ten systems, one ~128×128+ map, two asymmetric real-world factions, and an early rough art pass. Done means you want a rematch and can see the next step — not that every system is polished. If it isn't on this list, it waits.</p>
       </div>
       <div class="scope-cols">
         <div class="grid g-scope">
-          <div class="card scope-item"><span class="sn">01 · MAP</span><h3>One tiered isometric map</h3><p>Flat 2D grid with 2–3 height tiers joined by ramps; 5–7 capture zones (3–5 neutral).</p>
-            <ul><li>Home staging zone per side, plus 1–2 neutral reinforcement zones (depot / airfield) as call-in delivery points <em>(proposed)</em></li><li>Open ground, road (speed bonus), forest (slow + cover), buildings (cover, blocked), water/cliff (blocked)</li></ul></div>
-          <div class="card scope-item"><span class="sn">02 · UNITS</span><h3>Two factions, three types each</h3><p>Two distinct factions share three placeholder archetypes — six data-driven unit types in all.</p>
-            <ul><li><b>Archetypes:</b> rifle squad, IFV/APC, MBT</li><li><b>Faction A — NATO-style (proposed):</b> professional squads, better optics and vision, accurate ATGMs, expensive</li><li><b>Faction B — OPFOR-style (proposed):</b> cheaper, more numerous squads, older armour and light vehicles, quantity over quality</li></ul></div>
+          <div class="card scope-item"><span class="sn">01 · MAP</span><h3>One large tiered isometric map</h3><p>~128×128+ tile grid, flat with 2–3 height tiers joined by ramps; 5–7 capture zones (3–5 neutral) plus a home staging zone per side.</p>
+            <ul><li>Home staging is the only reinforcement point — no neutral delivery zones</li><li>Open ground, road (speed bonus), forest (slow + cover), buildings (cover, blocked), water/cliff (blocked)</li></ul></div>
+          <div class="card scope-item"><span class="sn">02 · UNITS</span><h3>Two factions, asymmetric types</h3><p>Real-world countries with real kit and contrasting doctrines — six data-driven unit types in all, not a mirror. Countries and line-ups TBC.</p>
+            <ul><li><b>Combined-arms faction (proposed):</b> mechanised rifle squad, IFV, MBT</li><li><b>Infantry / ambush faction (proposed):</b> light infantry squad with ATGMs, light vehicle / technical, mortar or towed artillery</li><li><b>Every type</b> is a data resource: stats, weapons, armour, vision, call-in cost</li></ul></div>
           <div class="card scope-item"><span class="sn">03 · ORDERS</span><h3>Formation command</h3><p>Box-select and shift-add; right-click moves the group in formation with spacing and facing; attack-move, attack target, stop, hold.</p>
-            <ul><li>Control groups 1–9, double-tap to centre the camera</li><li>Units auto-acquire targets and auto-seek cover; a broken unit auto-routs and can't be ordered until it rallies</li></ul></div>
-          <div class="card scope-item"><span class="sn">04 · MOVEMENT</span><h3>Flow-field pathing</h3><p>One flow field per group order, shared by the whole platoon. Ramps connect height tiers.</p>
+            <ul><li>Control groups 1–9, double-tap to centre the camera</li><li>Units auto-acquire targets and auto-seek cover; a broken unit auto-routs to the nearest held zone and can't be ordered until it rallies there — and only once the zone is safe</li></ul></div>
+          <div class="card scope-item"><span class="sn">04 · MOVEMENT</span><h3>Flow-field pathing</h3><p>One flow field per group order, shared by the whole platoon, on a ~128×128+ grid. Ramps connect height tiers.</p>
             <ul><li>Local separation so formations don't stack</li><li>Terrain costs: roads faster, forest slower, vehicles restricted</li></ul></div>
-          <div class="card scope-item"><span class="sn">05 · COMBAT</span><h3>Cover, suppression, morale, rout</h3><p>Weapons carry range, damage, armour type, rate of fire, accuracy, and suppression value.</p>
-            <ul><li><b>Cover</b> — none / half / full per tile, facing-aware</li><li><b>Suppression</b> — builds under fire, cuts accuracy and speed, pins the unit in place, recovers when fire lifts</li><li><b>Morale &amp; rout</b> — drops from casualties, suppression, flanking; at threshold the unit auto-retreats to the nearest held zone and is uncontrollable until it rallies</li><li><b>Casualties</b> — squads lose members and firepower as strength falls; vehicles are mobility-killed (immobile, still firing) or destroyed</li><li><b>Height</b> — higher tiers get more vision and longer, more accurate effective range; cliffs block line of sight except along ramps</li></ul></div>
-          <div class="card scope-item"><span class="sn">06 · ECONOMY</span><h3>Zones, call-ins and delivery</h3><p>Capture zones generate income; dedicated reinforcement zones are where call-ins arrive. Ownership, capture progress, income tick, and a call-in panel showing cost, delivery time, and population.</p>
-            <ul><li>Delivered to held reinforcement zones — home staging plus captured depots/airfields — arriving in formation</li><li>Population cap so 100–150 per side stays a hard ceiling</li></ul></div>
+          <div class="card scope-item"><span class="sn">05 · COMBAT</span><h3>Cover, suppression, morale, rout</h3><p>Weapons carry range, damage, armour type, rate of fire, accuracy, and suppression value. Firefights are <b>lethal and quick</b> — well-placed fire kills in seconds; cover and suppression decide who shoots first.</p>
+            <ul><li><b>Cover</b> — none / half / full per tile, facing-aware</li><li><b>Suppression</b> — builds under fire, cuts accuracy and speed, pins the unit in place, recovers when fire lifts</li><li><b>Morale &amp; rout</b> — drops from casualties, suppression, flanking; at threshold the unit auto-retreats to the nearest reachable held zone and is uncontrollable until it rallies — only once that zone is safe</li><li><b>Cut off</b> — no reachable held zone: the unit disperses and is lost</li><li><b>Casualties</b> — squads lose members and firepower as strength falls; vehicles are mobility-killed (immobile, still firing) or destroyed</li><li><b>Height</b> — higher tiers get more vision and longer, more accurate effective range; cliffs block line of sight except along ramps</li></ul></div>
+          <div class="card scope-item"><span class="sn">06 · ECONOMY</span><h3>Zones, income and call-ins</h3><p>Capture zones generate income and call-ins arrive at home staging. Ownership, capture progress, income tick, and a call-in panel showing unit types, costs, and delivery time.</p>
+            <ul><li><b>Capture channel</b> — a unit must stand in the zone and out of fire to fill the bar; moving or taking fire breaks it (progress decays; any unit can channel — proposed)</li><li><b>Call-ins</b> — every unit available from minute one, delivered at home staging in formation, then they march to the front</li><li><b>No ceiling</b> — no population cap, no tech tree, no phases, no battlegroups; income is the only limit</li></ul></div>
           <div class="card scope-item"><span class="sn">07 · FOG OF WAR</span><h3>Vision grid</h3><p>Per-team visibility: unexplored, explored-not-visible, visible.</p>
             <ul><li>Per-unit vision; higher tiers see farther; forest blocks or shortens sight</li><li>Hidden enemies can't be targeted; last-known-position ghosts are a stretch goal</li></ul></div>
           <div class="card scope-item"><span class="sn">08 · OPPONENT</span><h3>Rule-abiding skirmish AI</h3><p>Utility scoring over zones every few seconds, using the same order API and economy as the player.</p>
             <ul><li>Grab undefended zones, defend threatened ones, mass and push</li><li>Spends income by priority: reinforce, seize, mass, attack</li></ul></div>
-          <div class="card scope-item"><span class="sn">09 · HUD</span><h3>Minimum viable interface</h3><p>Income, requisition, population, and tickets up top; a zone-control strip; call-in panel; minimap with click-to-jump; selection state bars.</p>
-            <ul><li>Health, morale, and suppression on the selected unit</li><li>Alerts for zone losses and contacts</li></ul></div>
-          <div class="card scope-item"><span class="sn">10 · WIN / LOSE</span><h3>Ticket bleed and restart</h3><p>Control of zones drains the enemy ticket pool. Win or lose overlay with an instant rematch, no relaunch.</p></div>
+          <div class="card scope-item"><span class="sn">09 · HUD</span><h3>Minimum viable interface</h3><p>Income, requisition, and tickets up top (no population — there is no cap); a zone-control strip; call-in panel; minimap with click-to-jump; selection state bars.</p>
+            <ul><li>Health, morale, suppression, and squad strength on the selected unit</li><li>Alerts for zone losses and contacts</li></ul></div>
+          <div class="card scope-item"><span class="sn">10 · WIN / LOSE</span><h3>Ticket bleed and restart</h3><p>Holding more zones than the enemy drains their ticket pool. Win or lose overlay with an instant rematch, no relaunch.</p></div>
+          <div class="card scope-item"><span class="sn">11 · ROUGH ART</span><h3>Early rough art pass</h3><p>Replace bare tokens early with simple sprites and tiles so readability, silhouettes, and feel can be judged — rough, not final.</p></div>
         </div>
 
         <aside class="outbox" aria-label="Out of scope">
           <h3>Explicitly out of scope</h3>
           <p class="note">Parked until after the grey-box is playable.</p>
           <ul>
-            <li>Base building</li><li>Tech trees / upgrades</li><li>Campaign &amp; story</li><li>Multiplayer</li>
-            <li>Save / load</li><li>Audio polish</li><li>Final art &amp; animation</li><li>Multiple maps</li>
-            <li>Anti-air</li><li>Helicopters, air &amp; naval</li><li>Drones / UAVs</li><li>Fortifications / engineers</li>
-            <li>Logistics / supply</li><li>Difficulty settings</li><li>Tutorial</li><li>Persistence</li>
+            <li>Base building</li><li>Tech trees / phases / battlegroups</li><li>Campaign &amp; story</li><li>Multiplayer</li>
+            <li>Save / load</li><li>Audio polish</li><li>Final art &amp; animation</li><li>Extra maps</li>
+            <li>In-engine map editor</li><li>Helicopters / air support</li><li>Recon drones (later, vision only)</li><li>Fortifications / engineers</li>
+            <li>Logistics / supply</li><li>Population cap</li><li>Difficulty settings</li><li>Tutorial</li><li>Persistence</li>
           </ul>
         </aside>
       </div>
@@ -550,13 +554,13 @@
         <p>Seven stages, each one playable. Combat depth values start at zero (damage only) and get switched on at stage 3, so the movement and economy loops are proven before morale enters the picture. The target is not polish — it's a <b>fun gate</b> you can honestly pass.</p>
       </div>
       <div class="stages">
-        <div class="stage"><span class="k">0</span><div><h3>Skeleton<small>Grid · camera · data</small></h3></div><p>Isometric grid map, tile layers, height tiers, camera pan/zoom, authoritative terrain data grid, debug overlay.</p><span class="flag">Playable</span></div>
+        <div class="stage"><span class="k">0</span><div><h3>Skeleton<small>Grid · camera · data</small></h3></div><p>Large isometric grid map (~128×128+, 2–3 height tiers), tile layers, camera pan/zoom, authoritative terrain data grid, serializable map format + loader, debug overlay.</p><span class="flag">Playable</span></div>
         <div class="stage"><span class="k">1</span><div><h3>Movement<small>Select · formation · path</small></h3></div><p>Placeholder units, box-select, formation move, flow-field pathing with ramps, control groups, and a bridge stress test.</p><span class="flag">Playable</span></div>
-        <div class="stage"><span class="k">2</span><div><h3>Economy<small>Zones · income · call-ins</small></h3></div><p>Capture zones and dedicated reinforcement zones, income ticks, call-in panel with costs and delivery timers, population cap, ticket bleed and win/lose.</p><span class="flag">Playable</span></div>
-        <div class="stage"><span class="k">3</span><div><h3>Combat<small>Cover · suppression · morale · rout</small></h3></div><p>Range and auto-targeting, cover by tile, suppression and pinned state, morale and auto-rout, squad member loss, vehicle mobility kills; three archetypes differentiated across two factions (six unit types). Tune via headless sims.</p><span class="flag">Playable</span></div>
+        <div class="stage"><span class="k">2</span><div><h3>Economy<small>Zones · income · call-ins</small></h3></div><p>Capture zones with the channel-capture rule, income ticks, home-staging call-ins (all units from start, no pop cap), call-in panel with costs and delivery timers, ticket bleed and win/lose.</p><span class="flag">Playable</span></div>
+        <div class="stage"><span class="k">3</span><div><h3>Combat<small>Cover · suppression · morale · rout</small></h3></div><p>Lethal, quick firefights: range and auto-targeting, cover by tile, suppression and pinned state, morale and auto-rout (safe-zone rally, cut-off dispersal), squad member loss, vehicle mobility kills; two asymmetric factions, three types each (six unit types), with first rough-art sprites.</p><span class="flag">Playable</span></div>
         <div class="stage"><span class="k">4</span><div><h3>Information<small>Fog of war · minimap</small></h3></div><p>Visibility grid with dirty-cell updates, fog overlay, minimap with zones and unit dots, zone-loss and contact alerts.</p><span class="flag">Playable</span></div>
-        <div class="stage"><span class="k">5</span><div><h3>Opponent<small>AI · 150/side stress test</small></h3></div><p>Utility-based skirmish AI, AI-vs-AI headless harness, 150-units-per-side stress run on the bridge map, performance pass.</p><span class="flag">Playable</span></div>
-        <div class="stage"><span class="k">6</span><div><h3>Polish<small>HUD · feedback · bugs</small></h3></div><p>Complete HUD, selection and combat feedback, restart flow, bug pass, and a definition-of-done review against this page.</p><span class="flag">Grey-box done</span></div>
+        <div class="stage"><span class="k">5</span><div><h3>Opponent<small>AI · 150/side stress test</small></h3></div><p>Utility-based skirmish AI for both rosters, AI-vs-AI headless harness, 150-units-per-side stress run on the large bridge/ramp map, performance pass.</p><span class="flag">Playable</span></div>
+        <div class="stage"><span class="k">6</span><div><h3>Polish<small>HUD · feedback · bugs</small></h3></div><p>Complete HUD, selection and combat feedback, rough art pass across units and tiles, restart flow, bug pass, and a definition-of-done review against this page.</p><span class="flag">Grey-box done</span></div>
       </div>
       <div class="gate">
         <span class="tag">Fun gate · end of stage 3</span>
@@ -575,12 +579,13 @@
       </div>
       <div class="grid g-arch">
         <div class="card arch"><h3>Rendering</h3><p>Fixed isometric camera, no rotation. Terrain as <b>TileMapLayers</b>; units as lightweight <b>Node2D tokens or one custom canvas item drawing every token in batched passes</b>. Keep selection and collision in data, never in the physics server.</p></div>
-        <div class="card arch"><h3>Authoritative grid</h3><p>Plain arrays hold blocked flags, terrain cost, cover level, height level, zone id, and visibility per tile. Tilemaps only mirror the grid; gameplay never reads tilemap internals.</p></div>
+        <div class="card arch"><h3>Authoritative grid</h3><p>Plain arrays hold blocked flags, terrain cost, cover level, height level, zone id, capture-channel state, and visibility per tile. Tilemaps only mirror the grid; gameplay never reads tilemap internals.</p></div>
+        <div class="card arch"><h3>Map format</h3><p>One serializable map format — terrain layers, height tiers, ramps, zones, staging points, props — read by the game at runtime and written by the future <b>in-engine map editor</b>. Design it for the editor from day one.</p></div>
         <div class="card arch"><h3>Fixed simulation tick</h3><p>Unit orders, AI, combat, and economy run at a fixed rate — about <b>20 Hz</b> — decoupled from rendering, with interpolated positions. Keeps behaviour stable under load and makes headless tests possible.</p></div>
-        <div class="card arch"><h3>Pathfinding</h3><p>Grid Dijkstra <b>flow field per group order</b>, built from the destination tile and its formation slots so a whole platoon shares one field. Ramp edges join height tiers. Local separation steering keeps slots from stacking.</p></div>
-        <div class="card arch"><h3>Data-driven units</h3><p>Each unit type is a Godot <b>Resource</b>: faction, stats, weapon blocks, armour type, speed, vision, squad strength, call-in cost, token visuals. Both factions' rosters share one archetype template — adding a unit is a new resource file, not code.</p></div>
-        <div class="card arch"><h3>Unit state machine</h3><p>Idle, moving, attack-move, attack-target, pinned, routing, rallying, dead — plus squad strength and vehicle mobility state. Sub-behaviours handle cover-seeking and target selection, and the same order API serves the player and the AI.</p></div>
-        <div class="card arch"><h3>Skirmish AI</h3><p>Utility score per zone — value × threat × distance × need — re-evaluated every 2–5 seconds. Issues the same move, attack, and call-in commands a player would. <b>AI-vs-AI headless runs</b> are the balancing and regression harness.</p></div>
+        <div class="card arch"><h3>Pathfinding</h3><p>Grid Dijkstra <b>flow field per group order</b>, built from the destination tile and its formation slots so a whole platoon shares one field. On a ~128×128+ grid that's 16k+ cells — fine at group-order frequency. Ramps join height tiers; separation steering keeps slots from stacking.</p></div>
+        <div class="card arch"><h3>Data-driven units</h3><p>Each unit type is a Godot <b>Resource</b>: faction, stats, weapon blocks, armour type, speed, vision, squad strength, call-in cost, visuals. Faction rosters are asymmetric lists of resources — adding a unit is a new resource file, not code.</p></div>
+        <div class="card arch"><h3>Unit state machine</h3><p>Idle, moving, attack-move, attack-target, capturing, pinned, routing, rallying, dead — plus squad strength and vehicle mobility state. Sub-behaviours handle cover-seeking, the capture channel, and target selection; the same order API serves the player and the AI.</p></div>
+        <div class="card arch"><h3>Skirmish AI</h3><p>Utility score per zone — value × threat × distance × need — re-evaluated every 2–5 seconds. Issues the same move, attack, and call-in commands a player would, for <b>both asymmetric rosters</b>. AI-vs-AI headless runs are the balancing and regression harness.</p></div>
         <div class="card arch"><h3>Fog of war</h3><p>Per-team visibility grid updated from dirty cells around vision sources, drawn as a single overlay layer or shader. Units are never hidden one node at a time.</p></div>
       </div>
       <div class="budget">
@@ -599,15 +604,17 @@
         <p>The things most likely to sink the grey-box, and what the plan does about each.</p>
       </div>
       <div class="risks">
-        <div class="risk"><div><h3>The grey-box is overloaded</h3><p>Formations + cover/suppression/morale + fog of war + skirmish AI + two factions, all at once.</p></div><div class="r-col"><h3>Mitigation</h3><p>Staged plan; combat depth starts at damage-only and is switched on in stage 3; the two factions start from the same three archetypes and diverge by stat block before unique mechanics; AI starts as scripted zone pushes.</p></div></div>
-        <div class="risk"><div><h3>Two factions multiply the work</h3><p>Six unit types instead of three, each needing stats, counters, call-in costs, and AI handling.</p></div><div class="r-col"><h3>Mitigation</h3><p>Keep both rosters as data resources on one shared archetype template; placeholder tokens keep the extra cost to stats and balance, not art.</p></div></div>
-        <div class="risk"><div><h3>Air without air defence</h3><p>Helicopters / air support and drones are in the vision, but anti-air was not picked.</p></div><div class="r-col"><h3>Mitigation</h3><p>Decide early: add MANPADS / SPAAG to the 6–8 roster, or keep air as limited off-map support that can't dominate.</p></div></div>
-        <div class="risk"><div><h3>Reinforcement-zone snowball</h3><p>If the enemy holds your delivery zones, the game can run away from you.</p></div><div class="r-col"><h3>Mitigation</h3><p>Home staging always delivers; keep a small base income trickle; tune capture times and zone count so comebacks stay possible.</p></div></div>
-        <div class="risk"><div><h3>Crowding on ramps and chokepoints</h3><p>Hundreds of units shoving through one bridge breaks naive pathing.</p></div><div class="r-col"><h3>Mitigation</h3><p>Flow fields + formation spacing + separation steering; a dedicated bridge/ramp stress map from stage 1.</p></div></div>
+        <div class="risk"><div><h3>The grey-box is overloaded</h3><p>Formations + cover/suppression/morale + capture channel + fog of war + skirmish AI + two asymmetric factions, all at once.</p></div><div class="r-col"><h3>Mitigation</h3><p>Staged plan; combat depth starts at damage-only and switches on in stage 3; AI starts as scripted zone pushes; the fun gate caps how far the build runs before a check.</p></div></div>
+        <div class="risk"><div><h3>Two asymmetric factions multiply the work</h3><p>Six different unit types with different playstyles, each needing stats, counters, call-in costs, and AI handling.</p></div><div class="r-col"><h3>Mitigation</h3><p>Keep both to three types until the fun gate; keep them as data resources; balance with headless AI-vs-AI sims.</p></div></div>
+        <div class="risk"><div><h3>Long marches from home staging on a large map</h3><p>Home-only delivery plus ~128×128+ tiles means reinforcements can walk a long way to the front.</p></div><div class="r-col"><h3>Mitigation</h3><p>Road networks, generous vehicle speeds, staging zones placed toward the action, match-length tuning; revisit if the fun gate says it drags.</p></div></div>
+        <div class="risk"><div><h3>No population cap</h3><p>Army size floats with the economy and can blow past the 150/side perf budget or turn into a swarm.</p></div><div class="r-col"><h3>Mitigation</h3><p>Tune income equilibrium; stress test up to 150–200/side; watch entity counts in AI-vs-AI runs.</p></div></div>
+        <div class="risk"><div><h3>Capture channel standoffs</h3><p>Units under fire can't capture, which can stall pushes into a stalemate.</p></div><div class="r-col"><h3>Mitigation</h3><p>Suppression, artillery, and flanking are the intended breakers; progress decays rather than resets on interruption; watch during tuning.</p></div></div>
+        <div class="risk"><div><h3>Crowding on ramps and chokepoints</h3><p>Hundreds of units shoving through one bridge breaks naive pathing — and the map is bigger now.</p></div><div class="r-col"><h3>Mitigation</h3><p>Flow fields + formation spacing + separation steering; a dedicated bridge/ramp stress map from stage 1.</p></div></div>
         <div class="risk"><div><h3>Height tiers versus 2D sprites</h3><p>Layering, sorting, and line of sight across cliffs are easy to get wrong.</p></div><div class="r-col"><h3>Mitigation</h3><p>Simple rule: higher tiers see farther and shoot farther/more accurately; cliffs block line of sight except along ramps. Tier edges stay visually explicit.</p></div></div>
-        <div class="risk"><div><h3>Pre-rendered art is now on the critical path</h3><p>"More maps &amp; roster" is the #1 next step, and a large roster means many directional animations.</p></div><div class="r-col"><h3>Mitigation</h3><p>Before real content production starts, build the 3D→sprite-sheet pipeline and map/unit data tooling; reuse silhouettes and animation sets.</p></div></div>
-        <div class="risk"><div><h3>Real-time only with deep systems</h3><p>No pause or speed controls plus cover, suppression, rout, and off-map call-ins can overload a solo player.</p></div><div class="r-col"><h3>Mitigation</h3><p>Formation orders and auto-rout are the pressure valve; keep orders simple; watch cognitive load at the fun gate.</p></div></div>
-        <div class="risk"><div><h3>GDScript performance at scale</h3><p>Per-node logic and allocations get expensive around 300 entities.</p></div><div class="r-col"><h3>Mitigation</h3><p>Entity data in arrays and objects, one batched draw pass, fixed 20 Hz tick, headless AI-vs-AI benchmarking from stage 1.</p></div></div>
+        <div class="risk"><div><h3>Early rough art and 2D art cost</h3><p>The rough pass adds grey-box work, and the final pre-rendered art is still expensive per unit.</p></div><div class="r-col"><h3>Mitigation</h3><p>Keep the rough pass genuinely rough; before real content production starts, build the 3D→sprite-sheet pipeline and reuse silhouettes and animation sets.</p></div></div>
+        <div class="risk"><div><h3>Real-time only with lethal, quick firefights</h3><p>No pause or speed controls plus seconds-long kills and rout rules can overload a solo player.</p></div><div class="r-col"><h3>Mitigation</h3><p>Formation orders and auto-rout are the pressure valve; clear state feedback; watch cognitive load at the fun gate.</p></div></div>
+        <div class="risk"><div><h3>Real-world countries and kit</h3><p>Real names and equipment bring legal and store considerations.</p></div><div class="r-col"><h3>Mitigation</h3><p>Use real country and equipment names, but avoid manufacturer logos/trade dress, don't imply endorsement, and do a trademark check on the title.</p></div></div>
+        <div class="risk"><div><h3>GDScript performance at scale</h3><p>Per-node logic and allocations get expensive around 300 entities on a large map.</p></div><div class="r-col"><h3>Mitigation</h3><p>Entity data in arrays and objects, one batched draw pass, fixed 20 Hz tick, headless AI-vs-AI benchmarking from stage 1.</p></div></div>
         <div class="risk"><div><h3>Scope creep</h3><p>Every new unit, map, or system feels cheap until it needs balancing and art.</p></div><div class="r-col"><h3>Mitigation</h3><p>This page is the contract. Anything not in the grey-box scope goes on a "post-prototype" list, not into the sprint.</p></div></div>
       </div>
     </div>
@@ -622,16 +629,22 @@
         <p>Inferred during scoping rather than explicitly chosen. Correct any that are wrong before stage 0 starts.</p>
       </div>
       <ol class="assume">
-        <li><b>Capture-point income is in the grey-box.</b> Territory control was chosen as the economy; income feeds call-ins.</li>
-        <li><b>Grey-box roster = two factions × three archetypes</b> (rifle squad, IFV/APC, MBT) = six unit types. The NATO-style quality/optics vs. OPFOR-style quantity split is a proposal.</li>
-        <li><b>Win condition is ticket bleed</b> tied to zone control; target match length 15–25 minutes.</li>
-        <li><b>Squads are one entity with a member count</b> (firepower scales as members drop); <b>vehicles are mobility-killed or destroyed</b>.</li>
-        <li><b>The AI plays by the same rules</b> as the player: same economy, same order API.</li>
-        <li><b>One prototype map:</b> 5–7 capture zones, 2–3 height tiers, home staging per side, plus 1–2 neutral reinforcement zones as forward delivery points.</li>
-        <li><b>Real-time only</b> — no pause-and-issue orders and no game-speed toggles.</li>
-        <li><b>Rout = auto-retreat to the nearest reachable held zone</b>, uncontrollable until rallied there; with no held zone reachable, the unit disperses and is lost.</li>
-        <li><b>After the grey-box, #1 is more maps &amp; roster</b>, making map tooling and the 3D→sprite pipeline prerequisites for content production.</li>
-        <li><b>No timeline is assumed yet</b> — the build order is sliced by stage, not by date.</li>
+        <li><b>Capture income + a small base trickle</b> — a losing side is never fully locked out.</li>
+        <li><b>Two real-world countries and real kit</b> (which ones TBC); doctrine split: one armour / combined-arms heavy, one infantry / ambush / artillery heavy.</li>
+        <li><b>Grey-box rosters are asymmetric:</b> three types per faction, six total. Working proposal: combined-arms = mech rifle squad, IFV, MBT; infantry = light squad (ATGM), technical / light vehicle, mortar or towed artillery.</li>
+        <li><b>Win = ticket bleed from zone majority;</b> target match length 15–25 minutes.</li>
+        <li><b>Squads are one entity with a member count</b> (firepower scales); <b>vehicles are mobility-killed or destroyed</b>.</li>
+        <li><b>The AI plays by the same rules</b> as the player — same economy, same order API, both rosters.</li>
+        <li><b>One prototype map:</b> ~128×128+ tiles, 2–3 height tiers, 5–7 capture zones (3–5 neutral), home staging per side — the only call-in delivery point.</li>
+        <li><b>Capture is a channel:</b> any unit can channel (proposed); moving or taking fire breaks it; interrupted progress decays rather than resets (proposed).</li>
+        <li><b>Rout = auto-retreat to the nearest reachable held zone; rallies only when that zone is safe/uncontested;</b> no reachable zone → disperses and is lost.</li>
+        <li><b>No population cap</b> — income alone limits army size; 150/side is the stress-test target, not a rule.</li>
+        <li><b>Everything is available from the start</b> — no tech trees, phases, battlegroups, or unlocks.</li>
+        <li><b>Real-time only; firefights are lethal and quick</b> (WARNO-like).</li>
+        <li><b>Rough art pass is part of the grey-box</b> — basic sprites and tiles early, final art later.</li>
+        <li><b>Platforms: this Mac + Windows/Linux desktop,</b> mouse and keyboard.</li>
+        <li><b>You write the code; the assistant handles architecture, plans, tests, and reviews.</b> Slow burn, no deadline.</li>
+        <li><b>After the grey-box: in-engine map editor first,</b> then more maps and roster.</li>
       </ol>
     </div>
   </section>
@@ -716,23 +729,21 @@
       <div class="sec-head">
         <span class="sec-num">09</span>
         <h2>Open questions</h2>
-        <p>Seven decisions left before stage 0 can start. Highlighted options are my proposals.</p>
+        <p>Six follow-ups from round 3, plus the settled title card. Highlighted options are my proposals.</p>
       </div>
       <div class="grid g-q">
-        <div class="card q"><span class="qn">Q1</span><span class="tag">Factions</span><h3>What makes the two factions distinct?</h3>
-          <ul class="opts"><li class="prop">Quality vs quantity: NATO-style optics/ATGM vs cheaper, more numerous OPFOR-style</li><li>Two symmetrical tech peers with different names and models</li><li>Same three archetypes, light stat tweaks only</li></ul></div>
-        <div class="card q"><span class="qn">Q2</span><span class="tag">Air defence</span><h3>How do air and drones fit without anti-air?</h3>
-          <ul class="opts"><li class="prop">Add MANPADS / SPAAG to the 6–8 roster</li><li>Keep helicopters and air as limited off-map support only</li><li>Drones as recon only; leave helicopters out for now</li></ul></div>
-        <div class="card q"><span class="qn">Q3</span><span class="tag">Delivery</span><h3>Which zones deliver reinforcements?</h3>
-          <ul class="opts"><li class="prop">Home staging always delivers; 1–2 neutral reinforcement zones can be captured for forward delivery</li><li>Home staging only — simpler, but a losing side waits longer</li><li>Every held capture zone can deliver</li></ul></div>
-        <div class="card q"><span class="qn">Q4</span><span class="tag">Routing</span><h3>What if a broken unit has no held zone it can reach?</h3>
-          <ul class="opts"><li class="prop">It disperses and is lost</li><li>It routs off-map and can be re-called later</li><li>It surrenders when cornered</li></ul></div>
-        <div class="card q"><span class="qn">Q5</span><span class="tag">Victory</span><h3>How does a match end?</h3>
-          <ul class="opts"><li class="prop">Ticket bleed from holding a majority of zones</li><li>Hold all zones for a timer</li><li>Annihilation of enemy forces (no tickets)</li></ul></div>
-        <div class="card q"><span class="qn">Q6</span><span class="tag">Placeholder art</span><h3>What do grey-box units look like?</h3>
-          <ul class="opts"><li class="prop">Geometric tokens with NATO-style symbols</li><li>Simple silhouette sprites</li><li>Plain coloured shapes only</li></ul></div>
-        <div class="card q"><span class="qn">Q7</span><span class="tag">Cadence</span><h3>What's your realistic build rhythm?</h3>
-          <ul class="opts"><li class="prop">A few evenings a week</li><li>One dedicated day a week</li><li>Full-time sprint</li></ul></div>
+        <div class="card q"><span class="qn">Q1</span><span class="tag">Countries</span><h3>Which two real countries (and era)?</h3>
+          <ul class="opts"><li class="prop">US vs Russia, 2020s — armour / combined arms vs. artillery-heavy infantry</li><li>NATO (US and UK) vs Russia</li><li>US vs China</li><li>Ukraine vs Russia</li></ul></div>
+        <div class="card q"><span class="qn">Q2</span><span class="tag">Line-ups</span><h3>Do these grey-box rosters work?</h3>
+          <ul class="opts"><li class="prop">Combined-arms: mech squad, IFV, MBT · Infantry: light squad (ATGM), technical, mortar / artillery</li><li>Same, but the infantry side gets an older MBT instead of artillery</li><li>Both sides get a tank; asymmetry comes from infantry and light vehicles</li><li>Decide after the countries are picked</li></ul></div>
+        <div class="card q"><span class="qn">Q3</span><span class="tag">Editor timing</span><h3>When does the in-engine map editor arrive?</h3>
+          <ul class="opts"><li class="prop">After the fun gate — hand-build maps until the core is fun</li><li>Inside the grey-box, after stage 4 (fog + minimap)</li><li>Early, right after stage 2 (economy), so maps can be iterated alongside combat</li><li>After the whole grey-box is finished</li></ul></div>
+        <div class="card q"><span class="qn">Q4</span><span class="tag">Rough art</span><h3>Where does the early rough art come from?</h3>
+          <ul class="opts"><li class="prop">Simple procedural / vector sprites generated as placeholder assets (I can make these)</li><li>AI-generated iso sprites</li><li>Your own hand-drawn art</li><li>Mix — I generate rough versions, you refine</li></ul></div>
+        <div class="card q"><span class="qn">Q5</span><span class="tag">Capture channel</span><h3>Which capture-channel rules?</h3>
+          <ul class="opts"><li class="prop">Any unit channels; progress decays (not resets) if interrupted; capturing units can still shoot</li><li>Any unit; progress resets on interruption; capturing units can still shoot</li><li>Infantry only capture; progress decays; capturing units can still shoot</li><li>Infantry only; progress resets; capturing units cannot shoot</li></ul></div>
+        <div class="card q"><span class="qn">Q6</span><span class="tag">End goal</span><h3>What's the end goal for Dead Ground?</h3>
+          <ul class="opts"><li class="prop">Free itch.io demo first, then decide on Steam</li><li>Commercial Steam release</li><li>Hobby / learning project</li><li>Not sure yet</li></ul></div>
         <div class="card q done"><span class="qn">✓</span><span class="tag">Title · resolved</span><h3>What should the project be called?</h3>
           <ul class="opts"><li class="prop">Dead Ground — working title</li></ul></div>
       </div>
@@ -742,7 +753,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span class="mono">Dead Ground · Scoping brief · Draft v2</span>
+    <span class="mono">Dead Ground · Scoping brief · Draft v3</span>
     <span>Source of truth: <a href="./scoping-brief.md">scoping-brief.md</a> · <a href="https://github.com/xixingpingisthegreatest-ship-it/dead-ground">GitHub repository</a></span>
   </div>
 </footer>
