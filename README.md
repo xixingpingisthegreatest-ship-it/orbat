@@ -33,7 +33,7 @@ A modern-military isometric real-time strategy game in **Godot 4 (GDScript)**: c
 The 3D model library lives outside this repo at `/Users/182946/Downloads/RTS_Game` (~3.3 GB, ~645 files: 220 GLB, 50 FBX, 21 ZIP packs, 344 Mixamo-named animation files).
 
 - Owner confirms everything is licensed for use.
-- `phase3/` holds 128 Sketchfab models under **CC-BY-4.0** — `phase3/manifest.csv` records author, licence, URL and hash for generating a credits file.
+- `phase3/` holds 128 Sketchfab models under **CC-BY-4.0** — a copy of the manifest is kept at [docs/assets/phase3-manifest.csv](docs/assets/phase3-manifest.csv) (author, licence, URL and hash per model) so a credits file can be generated later.
 - Top-level includes 17 WARNO-named models and Mixamo-named animations — worth a second look at their commercial terms before the paid release.
 
 ## Repo layout
