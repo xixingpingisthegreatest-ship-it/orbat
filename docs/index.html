@@ -42,6 +42,7 @@
     font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
   a { color: var(--amber); text-decoration: none; }
   a:hover { text-decoration: underline; }
@@ -179,7 +180,10 @@
     animation: scan 7s linear infinite;
   }
   @keyframes scan { to { background-position: 0 120%; } }
-  @media (prefers-reduced-motion: reduce) { .tac .scan { animation: none; display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .tac .scan { animation: none; display: none; }
+  }
 
   /* ---------- Sections ---------- */
   section.block { padding: 72px 0 8px; border-top: 1px solid var(--line); scroll-margin-top: 56px; }
